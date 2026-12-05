@@ -1,0 +1,18 @@
+titolo: Iraq
+ordine: 6
+copertina: ./iraq-1.webp
+foto:
+  - src: ./iraq-1.webp
+  - src: ./iraq-2.webp
+  - src: ./iraq-3.webp
+  - src: ./iraq-4.webp
+  - src: ./iraq-5.webp
+  - src: ./iraq-6.webp
+  - src: ./iraq-7.webp
+  - src: ./iraq-8.webp
+  - src: ./iraq-9.webp
+  - src: ./iraq-10.webp
+  - src: ./iraq-11.webp
+  - src: ./iraq-12.webp
+  - src: ./iraq-13.webp
+  - src: ./iraq-14.webp

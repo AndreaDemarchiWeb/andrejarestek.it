@@ -1,0 +1,7 @@
+titolo: Turchia
+ordine: 13
+copertina: ./turchia-1.webp
+foto:
+  - src: ./turchia-1.webp
+  - src: ./turchia-2.webp
+  - src: ./turchia-3.webp

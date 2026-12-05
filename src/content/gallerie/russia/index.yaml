@@ -1,0 +1,13 @@
+titolo: Russia
+ordine: 10
+copertina: ./russia-1.webp
+foto:
+  - src: ./russia-1.webp
+  - src: ./russia-2.webp
+  - src: ./russia-3.webp
+  - src: ./russia-4.webp
+  - src: ./russia-5.webp
+  - src: ./russia-7.webp
+  - src: ./russia-8.webp
+  - src: ./russia-9.webp
+  - src: ./russia-10.webp

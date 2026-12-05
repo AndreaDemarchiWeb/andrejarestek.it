@@ -1,0 +1,20 @@
+titolo: Ucraina
+ordine: 14
+copertina: ./ucraina-1.webp
+foto:
+  - src: ./ucraina-1.webp
+  - src: ./ucraina-2.webp
+  - src: ./ucraina-3.webp
+  - src: ./ucraina-4.webp
+  - src: ./ucraina-5.webp
+  - src: ./ucraina-6.webp
+  - src: ./ucraina-7.webp
+  - src: ./ucraina-8.webp
+  - src: ./ucraina-9.webp
+  - src: ./ucraina-10.webp
+  - src: ./ucraina-11.webp
+  - src: ./ucraina-12.webp
+  - src: ./ucraina-13.webp
+  - src: ./ucraina-14.webp
+  - src: ./ucraina-15.webp
+  - src: ./ucraina-16.webp

@@ -1,0 +1,19 @@
+titolo: Covid-19
+ordine: 2
+copertina: ./covid-1.webp
+foto:
+  - src: ./covid-1.webp
+  - src: ./covid-2.webp
+  - src: ./covid-3.webp
+  - src: ./covid-4.webp
+  - src: ./covid-5.webp
+  - src: ./covid-6.webp
+  - src: ./covid-7.webp
+  - src: ./covid-8.webp
+  - src: ./covid-9.webp
+  - src: ./covid-10.webp
+  - src: ./covid-11.webp
+  - src: ./covid-12.webp
+  - src: ./covid-13.webp
+  - src: ./covid-14.webp
+  - src: ./covid-15.webp

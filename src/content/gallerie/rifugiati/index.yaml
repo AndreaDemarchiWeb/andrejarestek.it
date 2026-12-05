@@ -1,0 +1,19 @@
+titolo: Rifugiati
+ordine: 8
+copertina: ./rifugiati-1.webp
+foto:
+  - src: ./rifugiati-1.webp
+  - src: ./rifugiati-2.webp
+  - src: ./rifugiati-3.webp
+  - src: ./rifugiati-4.webp
+  - src: ./rifugiati-5.webp
+  - src: ./rifugiati-6.webp
+  - src: ./rifugiati-7.webp
+  - src: ./rifugiati-8.webp
+  - src: ./rifugiati-9.webp
+  - src: ./rifugiati-10.webp
+  - src: ./rifugiati-11.webp
+  - src: ./rifugiati-12.webp
+  - src: ./rifugiati-13.webp
+  - src: ./rifugiati-14.webp
+  - src: ./rifugiati-15.webp

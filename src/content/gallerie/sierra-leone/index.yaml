@@ -1,0 +1,12 @@
+titolo: Sierra Leone
+ordine: 11
+copertina: ./sierra-leone-0.webp
+foto:
+  - src: ./sierra-leone-0.webp
+  - src: ./sierra-leone-1.webp
+  - src: ./sierra-leone-2.webp
+  - src: ./sierra-leone-3.webp
+  - src: ./sierra-leone-4.webp
+  - src: ./sierra-leone-7.webp
+  - src: ./sierra-leone-5.webp
+  - src: ./sierra-leone-6.webp

@@ -1,0 +1,27 @@
+titolo: Siria
+ordine: 12
+copertina: ./siria-1.webp
+foto:
+  - src: ./siria-1.webp
+  - src: ./siria-2.webp
+  - src: ./siria-3.webp
+  - src: ./siria-4.webp
+  - src: ./siria-5.webp
+  - src: ./siria-6.webp
+  - src: ./siria-7.webp
+  - src: ./siria-8.webp
+  - src: ./siria-9.webp
+  - src: ./siria-10.webp
+  - src: ./siria-11.webp
+  - src: ./siria-12.webp
+  - src: ./siria-13.webp
+  - src: ./siria-14.webp
+  - src: ./siria-15.webp
+  - src: ./siria-16.webp
+  - src: ./siria-17.webp
+  - src: ./siria-18.webp
+  - src: ./siria-19.webp
+  - src: ./siria-20.webp
+  - src: ./siria-21.webp
+  - src: ./siria-22.webp
+  - src: ./siria-23.webp

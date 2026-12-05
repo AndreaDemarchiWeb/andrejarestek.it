@@ -1,0 +1,20 @@
+titolo: Crimea
+ordine: 3
+copertina: ./crimea-1.webp
+foto:
+  - src: ./crimea-1.webp
+  - src: ./crimea-2.webp
+  - src: ./crimea-3.webp
+  - src: ./crimea-4.webp
+  - src: ./crimea-5.webp
+  - src: ./crimea-6.webp
+  - src: ./crimea-7.webp
+  - src: ./crimea-8.webp
+  - src: ./crimea-9.webp
+  - src: ./crimea-10.webp
+  - src: ./crimea-11.webp
+  - src: ./crimea-12.webp
+  - src: ./crimea-13.webp
+  - src: ./crimea-14.webp
+  - src: ./crimea-15.webp
+  - src: ./crimea-16.webp

@@ -1,0 +1,13 @@
+titolo: Mongolia
+ordine: 9
+copertina: ./mongolia-1.webp
+foto:
+  - src: ./mongolia-1.webp
+  - src: ./mongolia-2.webp
+  - src: ./mongolia-3.webp
+  - src: ./mongolia-4.webp
+  - src: ./mongolia-5.webp
+  - src: ./mongolia-6.webp
+  - src: ./mongolia-7.webp
+  - src: ./mongolia-8.webp
+  - src: ./mongolia-9.webp

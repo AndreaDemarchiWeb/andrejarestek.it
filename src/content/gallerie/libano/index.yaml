@@ -1,0 +1,12 @@
+titolo: Libano
+ordine: 7
+copertina: ./libano-1.webp
+foto:
+  - src: ./libano-1.webp
+  - src: ./libano-2.webp
+  - src: ./libano-3.webp
+  - src: ./libano-4.webp
+  - src: ./libano-5.webp
+  - src: ./libano-6.webp
+  - src: ./libano-7.webp
+  - src: ./libano-8.webp

@@ -1,0 +1,9 @@
+titolo: Donne
+ordine: 4
+copertina: ./donne-1.webp
+foto:
+  - src: ./donne-1.webp
+  - src: ./donne-2.webp
+  - src: ./donne-3.webp
+  - src: ./donne-4.webp
+  - src: ./donne-5.webp

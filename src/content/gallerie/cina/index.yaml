@@ -1,0 +1,12 @@
+titolo: Cina
+ordine: 1
+copertina: ./cina-1.webp
+foto:
+  - src: ./cina-1.webp
+  - src: ./cina-2.webp
+  - src: ./cina-3.webp
+  - src: ./cina-4.webp
+  - src: ./cina-5.webp
+  - src: ./cina-6.webp
+  - src: ./cina-7.webp
+  - src: ./cina-8.webp

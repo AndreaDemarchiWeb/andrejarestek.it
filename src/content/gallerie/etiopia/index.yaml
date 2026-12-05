@@ -1,0 +1,24 @@
+titolo: Etiopia
+ordine: 5
+copertina: ./etiopia-1.webp
+foto:
+  - src: ./etiopia-1.webp
+  - src: ./etiopia-2.webp
+  - src: ./etiopia-3.webp
+  - src: ./etiopia-4.webp
+  - src: ./etiopia-5.webp
+  - src: ./etiopia-6.webp
+  - src: ./etiopia-7.webp
+  - src: ./etiopia-8.webp
+  - src: ./etiopia-9.webp
+  - src: ./etiopia-10.webp
+  - src: ./etiopia-11.webp
+  - src: ./etiopia-12.webp
+  - src: ./etiopia-13.webp
+  - src: ./etiopia-14.webp
+  - src: ./etiopia-15.webp
+  - src: ./etiopia-16.webp
+  - src: ./etiopia-17.webp
+  - src: ./etiopia-18.webp
+  - src: ./etiopia-19.webp
+  - src: ./etiopia-20.webp
