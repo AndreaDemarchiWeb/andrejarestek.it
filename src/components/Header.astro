@@ -83,10 +83,14 @@ const { path, overlay = false } = Astro.props;
     };
     toggle.onclick = () => setOpen(toggle.getAttribute('aria-expanded') !== 'true');
     list.onclick = (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); };
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    // Un header nuovo a ogni navigazione: i listener globali vanno rimossi prima dello scambio di pagina.
+    const ctrl = new AbortController();
+    const { signal } = ctrl;
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); }, { signal });
     const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true, signal });
+    document.addEventListener('astro:before-swap', () => { setOpen(false); ctrl.abort(); }, { once: true, signal });
   }
   document.addEventListener('astro:page-load', initHeader);
 </script>

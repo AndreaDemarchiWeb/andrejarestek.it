@@ -59,3 +59,10 @@ test('reveal animations never hide content outside reduced-motion-safe blocks', 
   }
   assert.doesNotMatch(rest, /\.reveal[^{]*\{[^}]*opacity:\s*0[;}]/, 'reveal hidden outside guard');
 });
+
+test('header listeners are torn down on navigation (no pile-up)', () => {
+  const js = loadPage('/').querySelectorAll('script').map((s) => s.text).filter((t) => /data-menu-toggle/.test(t)).join('\n');
+  assert.ok(js, 'header script found');
+  assert.match(js, /AbortController/);
+  assert.match(js, /astro:before-swap/);
+});

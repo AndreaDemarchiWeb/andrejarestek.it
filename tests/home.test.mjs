@@ -49,3 +49,9 @@ test('new book block links to the publications page', () => {
 test('no pushy call to action', () => {
   assert.doesNotMatch(home().querySelector('main').text, /invita/i);
 });
+
+test('TEDx poster is self-hosted: no request to YouTube before play', () => {
+  const doc = loadPage('/');
+  const srcs = doc.querySelectorAll('img').flatMap((i) => [i.getAttribute('src'), i.getAttribute('srcset')]).filter(Boolean);
+  assert.deepEqual(srcs.filter((s) => /ytimg|youtube/.test(s)), []);
+});

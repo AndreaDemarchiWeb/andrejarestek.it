@@ -38,3 +38,10 @@ test('privacy and thank-you pages exist', () => {
   assert.match(p.text, /YouTube/);
   assert.ok(loadPage('/grazie/').querySelector('h1'));
 });
+
+test('privacy notice names a controller, no placeholder left', () => {
+  const p = loadPage('/privacy/');
+  assert.equal(p.querySelectorAll('mark').length, 0);
+  assert.doesNotMatch(p.text, /da confermare/i);
+  assert.match(p.text, /Titolare del trattamento[\s\S]*Andreja Restek/);
+});
