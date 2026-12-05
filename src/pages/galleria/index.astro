@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+
+const gallerie = (await getCollection('gallerie')).sort((a, b) => a.data.ordine - b.data.ordine);
+const totale = gallerie.reduce((n, g) => n + g.data.foto.length, 0);
+---
+<Base title="Galleria" description="Le fotografie di Andreja Restek, divise per luogo: Siria, Ucraina, Iraq, Etiopia, Crimea e altri." image={gallerie[0].data.copertina}>
+  <section class="intro wrap">
+    <p class="kicker">Galleria</p>
+    <h1 class="serif">Fotografie dal campo</h1>
+    <p class="lead">{gallerie.length} luoghi, {totale} fotografie. Una selezione degli scatti di Andreja, divisa per luogo.</p>
+  </section>
+
+  <ul class="grid wrap">
+    {gallerie.map((g, i) => (
+      <li class="reveal">
+        <a href={`/galleria/${g.id}/`} data-luogo={g.id}>
+          <div class="frame">
+            <Image src={g.data.copertina} alt="" widths={[360, 560, 800]} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" loading={i < 3 ? 'eager' : 'lazy'} transition:name={`copertina-${g.id}`} />
+          </div>
+          <div class="meta">
+            <h2 class="serif">{g.data.titolo}</h2>
+            <span>{g.data.foto.length} foto</span>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .intro { padding-top: clamp(56px, 10vh, 120px); padding-bottom: clamp(40px, 7vh, 80px); max-width: 980px; }
+  h1 { font-size: clamp(44px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.025em; margin: 18px 0 22px; }
+  .lead { color: var(--mute); max-width: 520px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px) clamp(12px, 1.6vw, 22px); padding-bottom: 14vh; }
+  .frame { overflow: hidden; aspect-ratio: 4 / 5; background: var(--ink-2); }
+  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter 0.6s; filter: grayscale(0.25); }
+  a:hover .frame :global(img), a:focus-visible .frame :global(img) { transform: scale(1.045); filter: none; }
+  .meta { display: flex; justify-content: space-between; align-items: baseline; padding-top: 14px; border-top: 1px solid var(--line); margin-top: 14px; }
+  h2 { font-size: clamp(24px, 2.2vw, 32px); }
+  .meta span { font-size: 13px; color: var(--mute); }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+</style>

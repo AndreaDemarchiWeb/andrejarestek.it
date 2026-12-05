@@ -1,0 +1,116 @@
+---
+// Visualizzatore a schermo intero per tutti i link a[data-lightbox] della pagina.
+// Senza JavaScript ogni miniatura resta un normale link alla foto grande.
+---
+<dialog class="lightbox" data-lightbox-dialog aria-label="Visualizzatore fotografie">
+  <figure>
+    <img alt="" data-lb-img decoding="async" />
+    <figcaption data-lb-caption></figcaption>
+  </figure>
+  <div class="ui">
+    <span class="count" data-lb-count aria-live="polite"></span>
+    <button type="button" class="close" aria-label="Chiudi" data-lb-close>✕</button>
+  </div>
+  <button type="button" class="nav prev" aria-label="Foto precedente" data-lb-prev><span aria-hidden="true">←</span></button>
+  <button type="button" class="nav next" aria-label="Foto successiva" data-lb-next><span aria-hidden="true">→</span></button>
+</dialog>
+
+<style>
+  .lightbox {
+    width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0;
+    border: 0; background: rgba(8, 8, 8, 0.97); color: var(--paper); overflow: hidden;
+  }
+  .lightbox::backdrop { background: rgba(8, 8, 8, 0.97); }
+  figure {
+    position: absolute; inset: 64px clamp(16px, 7vw, 110px) 56px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px;
+  }
+  img {
+    max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0;
+    object-fit: contain; flex: 1 1 auto;
+  }
+  figcaption { font-size: 13px; color: var(--mute); min-height: 1em; }
+  .ui { position: absolute; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center; padding: 16px var(--gutter); font-size: 13px; color: var(--mute); }
+  button { background: none; border: 0; cursor: pointer; color: var(--paper); }
+  .close { width: 44px; height: 44px; font-size: 20px; }
+  .nav {
+    position: absolute; top: 50%; transform: translateY(-50%); width: 56px; height: 56px;
+    border-radius: 50%; font-size: 22px; opacity: 0.7; transition: opacity 0.2s, background 0.2s;
+  }
+  .nav:hover { opacity: 1; background: rgba(255, 255, 255, 0.08); }
+  .prev { left: clamp(4px, 2vw, 28px); }
+  .next { right: clamp(4px, 2vw, 28px); }
+  @media (max-width: 700px) {
+    .nav { top: auto; bottom: 8px; transform: none; }
+    figure { inset: 64px 8px 72px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lightbox[open] { animation: lb-in 0.35s var(--ease); }
+    img.swap { animation: lb-swap 0.4s var(--ease); }
+    @keyframes lb-in { from { opacity: 0; } }
+    @keyframes lb-swap { from { opacity: 0; transform: scale(0.985); } }
+  }
+</style>
+
+<script>
+  function initLightbox() {
+    const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
+    if (!dialog) return;
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]')];
+    if (!links.length) return;
+    const img = dialog.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const caption = dialog.querySelector<HTMLElement>('[data-lb-caption]')!;
+    const count = dialog.querySelector<HTMLElement>('[data-lb-count]')!;
+    let index = 0;
+    let opener: HTMLAnchorElement | null = null;
+
+    const preload = (i: number) => { const l = links[(i + links.length) % links.length]; new Image().src = l.href; };
+    const show = (i: number) => {
+      index = (i + links.length) % links.length;
+      const link = links[index];
+      const thumb = link.querySelector('img');
+      img.classList.remove('swap');
+      void img.offsetWidth;
+      img.classList.add('swap');
+      img.src = link.href;
+      img.alt = thumb?.alt ?? '';
+      caption.textContent = link.dataset.caption ?? '';
+      count.textContent = `${index + 1} / ${links.length}`;
+      preload(index + 1);
+      preload(index - 1);
+    };
+    const open = (link: HTMLAnchorElement) => {
+      opener = link;
+      show(links.indexOf(link));
+      dialog.showModal();
+      document.body.style.overflow = 'hidden';
+    };
+
+    links.forEach((link) => link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      open(link);
+    }));
+    dialog.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(index - 1));
+    dialog.querySelector('[data-lb-next]')!.addEventListener('click', () => show(index + 1));
+    dialog.querySelector('[data-lb-close]')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      document.body.style.overflow = '';
+      opener?.focus();
+    });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(index + 1);
+      if (e.key === 'ArrowLeft') show(index - 1);
+    });
+    // Click sullo sfondo (fuori dalla foto) chiude.
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    // Swipe su touch.
+    let startX = 0;
+    dialog.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    dialog.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    });
+  }
+  document.addEventListener('astro:page-load', initLightbox);
+</script>

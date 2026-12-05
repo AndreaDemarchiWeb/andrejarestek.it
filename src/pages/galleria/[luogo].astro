@@ -1,0 +1,63 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Lightbox from '../../components/Lightbox.astro';
+
+export async function getStaticPaths() {
+  const gallerie = (await getCollection('gallerie')).sort((a, b) => a.data.ordine - b.data.ordine);
+  return gallerie.map((g, i) => ({
+    params: { luogo: g.id },
+    props: {
+      galleria: g,
+      prec: gallerie[(i - 1 + gallerie.length) % gallerie.length],
+      succ: gallerie[(i + 1) % gallerie.length],
+    },
+  }));
+}
+
+interface Props { galleria: CollectionEntry<'gallerie'>; prec: CollectionEntry<'gallerie'>; succ: CollectionEntry<'gallerie'> }
+const { galleria, prec, succ } = Astro.props;
+const { titolo, foto, copertina } = galleria.data;
+const alt = `Fotografia di Andreja Restek, ${titolo}`;
+const grandi = await Promise.all(foto.map((f) => getImage({ src: f.src, width: 2000, format: 'webp' })));
+---
+<Base title={`${titolo} – Galleria`} description={`${foto.length} fotografie di Andreja Restek: ${titolo}.`} image={copertina}>
+  <section class="head wrap">
+    <a href="/galleria/" class="back">← Galleria</a>
+    <h1 class="serif" transition:name={`titolo-${galleria.id}`}>{titolo}</h1>
+    <p class="count">{foto.length} fotografie</p>
+  </section>
+
+  <div class="masonry wrap">
+    {foto.map((f, i) => (
+      <a href={grandi[i].src} data-lightbox data-caption={f.didascalia ?? titolo} class="reveal">
+        <Image src={f.src} alt={alt} widths={[400, 800]} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" loading={i < 2 ? 'eager' : 'lazy'} />
+      </a>
+    ))}
+  </div>
+
+  <nav class="altri wrap" aria-label="Altri luoghi">
+    <a href={`/galleria/${prec.id}/`}><span class="kicker">Precedente</span><span class="serif">{prec.data.titolo}</span></a>
+    <a href={`/galleria/${succ.id}/`} class="r"><span class="kicker">Successivo</span><span class="serif">{succ.data.titolo}</span></a>
+  </nav>
+
+  <Lightbox />
+</Base>
+
+<style>
+  .head { padding-top: clamp(40px, 8vh, 96px); padding-bottom: clamp(32px, 6vh, 64px); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px 24px; }
+  .back { grid-column: 1 / -1; font-size: 14px; color: var(--mute); }
+  .back:hover { color: var(--paper); }
+  h1 { font-size: clamp(52px, 9vw, 140px); line-height: 0.9; letter-spacing: -0.03em; }
+  .count { color: var(--mute); font-size: 14px; padding-bottom: 12px; }
+  .masonry { columns: 3 320px; column-gap: clamp(10px, 1.4vw, 18px); }
+  .masonry a { display: block; margin-bottom: clamp(10px, 1.4vw, 18px); break-inside: avoid; overflow: hidden; background: var(--ink-2); cursor: zoom-in; }
+  .masonry :global(img) { width: 100%; height: auto; transition: transform 1s var(--ease), opacity 0.4s; }
+  .masonry a:hover :global(img) { transform: scale(1.03); }
+  .altri { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); margin-top: 10vh; }
+  .altri a { padding: 40px 0 56px; display: grid; gap: 8px; }
+  .altri .r { text-align: right; border-left: 1px solid var(--line); }
+  .altri .serif { font-size: clamp(28px, 3.6vw, 52px); transition: color 0.3s; }
+  .altri a:hover .serif { color: var(--mute); }
+</style>
