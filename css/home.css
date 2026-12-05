@@ -32,7 +32,7 @@ body {
     }
 }
 
-/* DI PROVA PER L'INFINITE SCROLL */
+/* VARIABILI PER L'INFINITE SCROLL (marquee e loghi) */
 :root {
     --color-text: navy;
     --color-bg: papayawhip;
@@ -44,22 +44,12 @@ body {
     --scroll-end: calc(-100% - var(--gap));
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --color-text: papayawhip;
-        --color-bg: navy;
-        --color-bg-accent: #2626a0;
-    }
-}
-
-/* FINE PROVA */
-
 .my-hero {
     height: 100vh;
     height: 100svh;
     width: 100%;
 
-    background-image: url(/assets/img/home/sfondo-big-2.jpg);
+    background-image: url(/assets/img/web/home/sfondo-big-2.webp);
     background-size: cover;
     /* background-attachment: fixed; */
 
@@ -81,7 +71,7 @@ body {
 
     .my-hero {
         background-image: linear-gradient(0deg, rgba(19, 19, 19, 0.9486388305322129) 13%, rgba(19, 19, 19, 0.7469581582633054) 30%, rgba(19, 19, 19, 0.6685267857142857) 37%, rgba(19, 19, 19, 0) 66%),
-            url(/assets/img/home/mobile-bg-prova.jpg);
+            url(/assets/img/web/home/mobile-bg-prova.webp);
         height: 100vh;
         height: 100svh;
         background-size: cover;
@@ -698,7 +688,7 @@ lottie-player {
     align-self: auto;
     order: 0;
 
-    background-image: url(/assets/img/home/foto-riparo.webp);
+    background-image: url(/assets/img/web/home/foto-riparo.webp);
     background-size: cover;
     background-position: center;
     border-radius: 35px;
@@ -1077,7 +1067,7 @@ lottie-player {
 .gallery-image-2 {
     height: 100%;
 
-    background-image: url(/assets/img/home/premio-civitas-2019-upscaled.jpeg);
+    background-image: url(/assets/img/web/home/premio-civitas-2019-upscaled.webp);
     background-size: cover;
     background-position: center;
 
@@ -1397,7 +1387,7 @@ lottie-player {
     height: 250px;
     margin-top: 5%;
 
-    background-image: url(/assets/img/home/andreja-cerchio.jpg);
+    background-image: url(/assets/img/web/home/andreja-cerchio.webp);
     background-position-y: 55%;
     background-size: cover;
 
@@ -1476,7 +1466,7 @@ lottie-player {
     width: 52%;
     height: 350px;
     margin-top: 8%;
-    background-image: url(/assets/img/home/foto-riparo.webp);
+    background-image: url(/assets/img/web/home/foto-riparo.webp);
     background-size: cover;
     background-position-x: 90%;
 }
@@ -1608,7 +1598,7 @@ lottie-player {
 
 .card-2 {
 
-    background-image: url(/assets/img/home/foto-riparo.webp);
+    background-image: url(/assets/img/web/home/foto-riparo.webp);
 }
 
 .card-3 {
@@ -1689,7 +1679,7 @@ lottie-player {
 .area-1 {
     grid-area: area-1;
 
-    background-image: url(/assets/img/FOTO/RIFUGIATI/©\ Andreja\ Restek\ 18.jpg);
+    background-image: url(/assets/img/web/FOTO/RIFUGIATI/andreja-restek-18.webp);
     background-size: cover;
     background-position-x: 70%;
 }
@@ -1697,7 +1687,7 @@ lottie-player {
 .area-2 {
     grid-area: area-2;
 
-    background-image: url(/assets/img/FOTO/SIERRA-LEONE/Sierra-Leone-panchina-min.jpg);
+    background-image: url(/assets/img/web/FOTO/SIERRA-LEONE/sierra-leone-panchina-min.webp);
     background-size: cover;
     background-position: center;
 }
@@ -1705,7 +1695,7 @@ lottie-player {
 .area-3 {
     grid-area: area-3;
 
-    background-image: url(/assets/img/home/sierra-leone-1.jpg);
+    background-image: url(/assets/img/web/home/sierra-leone-1.webp);
     background-size: cover;
     background-position: center;
     width: 100%;
@@ -1714,7 +1704,7 @@ lottie-player {
 .area-4 {
     grid-area: area-4;
 
-    background-image: url(/assets/img/home/etiopia-8.jpg);
+    background-image: url(/assets/img/web/home/etiopia-8.webp);
     background-size: cover;
     background-position: center;
     background-position-x: 70%;
@@ -1830,7 +1820,7 @@ lottie-player {
 .gallery-image {
     height: 100%;
 
-    background-image: url(/assets/img/FOTO/ETIOPIA/etiopia-13.webp);
+    background-image: url(/assets/img/web/FOTO/ETIOPIA/etiopia-13.webp);
     background-size: cover;
     background-position: center;
 
@@ -1856,7 +1846,7 @@ lottie-player {
 .fine-art-image {
     height: 100%;
 
-    background-image: url(/assets/img/FOTO/Z-FINE-ART/IMG_9832\ Etiopia.jpg);
+    background-image: url(/assets/img/web/FOTO/Z-FINE-ART/img-9832-etiopia.webp);
     background-size: cover;
     background-position: center;
 
@@ -1932,7 +1922,7 @@ lottie-player {
     width: 90%;
     height: 500px;
 
-    background-image: url(/assets/img/home/premio-civitas-2019-2.png);
+    background-image: url(/assets/img/web/home/premio-civitas-2019-2.webp);
     background-position: top 25% center;
     background-size: cover;
 

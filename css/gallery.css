@@ -120,7 +120,7 @@ body {
 .hero-gallery {
     height: 100vh;
 
-    background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.7217480742296919) 7%, rgba(0, 0, 0, 0.6125043767507004) 31%, rgba(0, 0, 0, 0.41082370448179273) 58%, rgba(0, 0, 0, 0.1643251050420168) 91%), url(/assets/img/FOTO/ETIOPIA/etiopia-bg-min.webp);
+    background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.7217480742296919) 7%, rgba(0, 0, 0, 0.6125043767507004) 31%, rgba(0, 0, 0, 0.41082370448179273) 58%, rgba(0, 0, 0, 0.1643251050420168) 91%), url(/assets/img/web/FOTO/ETIOPIA/etiopia-bg-min.webp);
     background-position: center;
     background-size: cover;
     background-attachment: fixed;
@@ -140,7 +140,7 @@ body {
 
     .hero-gallery {
         background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.7217480742296919) 7%, rgba(0, 0, 0, 0.6125043767507004) 31%, rgba(0, 0, 0, 0.41082370448179273) 58%, rgba(0, 0, 0, 0.1643251050420168) 91%),
-            url(/assets/img/FOTO/ETIOPIA/etiopia-bg-mobile.webp);
+            url(/assets/img/web/FOTO/ETIOPIA/etiopia-bg-mobile.webp);
     }
 
 }
@@ -463,9 +463,11 @@ body {
         grid-row: span 4;
     }
 
+    /* Covid: colonna destra, 4 righe. Con Croazia/Iran/Kurdistan nascoste
+       la griglia torna piena così (prima era "span 3"). */
     .mcard:nth-child(2) {
         grid-column-start: 4;
-        grid-row: 1 / span 3;
+        grid-row: 1 / span 4;
         background-position-x: 70%;
     }
 

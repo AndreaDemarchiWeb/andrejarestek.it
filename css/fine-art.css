@@ -157,7 +157,7 @@ body {
     display: flex;
     justify-content: center;
 
-    background-image: url(/assets/img/home/andreja-stampa-ups.jpeg);
+    background-image: url(/assets/img/web/home/andreja-stampa-ups.webp);
     background-size: cover;
     background-position: center;
 
@@ -191,7 +191,7 @@ body {
         display: flex;
         justify-content: center;
 
-        background-image: url(/assets/img/home/andreja-stampa-mobile-ups.jpg);
+        background-image: url(/assets/img/web/home/andreja-stampa-mobile-ups.webp);
         background-size: cover;
         background-position: center;
 
@@ -203,7 +203,7 @@ body {
 @media screen and (max-width:850px) {
     .header-image {
 
-        background-image: url(/assets/img/home/andreja-stampa-mobile-ups.jpg);
+        background-image: url(/assets/img/web/home/andreja-stampa-mobile-ups.webp);
 
     }
 }
@@ -498,7 +498,7 @@ lottie-player {
 .fine-art-image {
     height: 100%;
 
-    background-image: url(/assets/img/FOTO/Z-FINE-ART/aL1030622a\ Iraq.jpg);
+    background-image: url(/assets/img/web/FOTO/Z-FINE-ART/al1030622a-iraq.webp);
     background-size: cover;
     background-position: center;
 }

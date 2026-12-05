@@ -47,6 +47,7 @@ function erase() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  // On DOM Load initiate the effect
+  // On DOM Load initiate the effect (solo se la pagina ha il testo animato)
+  if (!typedTextSpan || !cursorSpan) return;
   if (textArray.length) setTimeout(type, newTextDelay + 250);
 });
