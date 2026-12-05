@@ -1,0 +1,24 @@
+{
+  "name": "andrejarestek",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "test": "astro build > /dev/null && node --test \"tests/*.test.mjs\"",
+    "test:only": "node --test \"tests/*.test.mjs\""
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "node-html-parser": "^9.0.12",
+    "smol-toml": "^1.9.1"
+  }
+}
