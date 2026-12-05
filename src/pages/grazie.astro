@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Messaggio inviato" description="Grazie per aver scritto ad Andreja Restek.">
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="wrap grazie">
+    <p class="kicker">Messaggio inviato</p>
+    <h1 class="serif">Grazie, <em>a presto.</em></h1>
+    <p>Il tuo messaggio è arrivato ad Andreja, che risponderà appena possibile.</p>
+    <a class="link" href="/">Torna alla home</a>
+  </section>
+</Base>
+
+<style>
+  .grazie { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding-block: 120px; }
+  h1 { font-size: clamp(48px, 7vw, 110px); line-height: 0.94; letter-spacing: -0.03em; }
+  em { font-style: italic; }
+  p:not(.kicker) { color: rgba(236, 233, 226, 0.84); max-width: 480px; }
+  .link { align-self: start; }
+</style>

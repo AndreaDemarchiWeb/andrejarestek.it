@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import { sito } from '../data/sito';
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+<Base title="Contatti" description="Collaborazioni, incontri, mostre, interviste: per qualsiasi proposta, scrivi ad Andreja Restek.">
+  <section class="contatti wrap">
+    <div class="testo">
+      <p class="kicker">Contatti</p>
+      <h1 class="serif">Scrivi ad <em>Andreja.</em></h1>
+      <p class="lead">Collaborazioni, incontri, mostre, interviste. Per qualsiasi proposta, scrivi ad Andreja.</p>
+      <dl>
+        <div><dt>Email</dt><dd><a class="link" href={`mailto:${sito.email}`}>{sito.email}</a></dd></div>
+        <div><dt>Base</dt><dd>Torino</dd></div>
+        <div><dt>Social</dt><dd class="social">
+          <a class="link" href={sito.social.instagram} {...ext}>Instagram</a>
+          <a class="link" href={sito.social.facebook} {...ext}>Facebook</a>
+          <a class="link" href={sito.social.linkedin} {...ext}>LinkedIn</a>
+        </dd></div>
+      </dl>
+    </div>
+
+    <form action={`https://formsubmit.co/${sito.email}`} method="POST" data-contatto>
+      <input type="hidden" name="_subject" value="Nuovo messaggio dal sito andrejarestek.com" />
+      <input type="hidden" name="_next" value={`${sito.origin}/grazie/`} />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+      <p class="honey" aria-hidden="true"><label>Non compilare<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></p>
+
+      <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" required /></div>
+      <div class="campo"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+      <div class="campo"><label for="oggetto">Oggetto <span>(facoltativo)</span></label><input id="oggetto" name="oggetto" type="text" maxlength="200" /></div>
+      <div class="campo"><label for="messaggio">Messaggio</label><textarea id="messaggio" name="messaggio" rows="6" required></textarea></div>
+      <p class="nota">Inviando il messaggio accetti l’<a class="link" href="/privacy/">informativa sulla privacy</a>.</p>
+      <button type="submit">Invia il messaggio</button>
+    </form>
+  </section>
+</Base>
+
+<script>
+  function precompila() {
+    const campo = document.querySelector<HTMLInputElement>('form[data-contatto] input[name="oggetto"]');
+    const oggetto = new URLSearchParams(location.search).get('oggetto');
+    if (campo && oggetto && !campo.value) campo.value = oggetto.slice(0, 200);
+  }
+  document.addEventListener('astro:page-load', precompila);
+</script>
+
+<style>
+  .contatti { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; padding-top: clamp(56px, 10vh, 120px); padding-bottom: clamp(80px, 14vh, 160px); align-items: start; }
+  h1 { font-size: clamp(48px, 7vw, 110px); line-height: 0.94; letter-spacing: -0.03em; margin: 18px 0 28px; }
+  em { font-style: italic; }
+  .lead { font-size: clamp(18px, 1.6vw, 22px); color: rgba(236, 233, 226, 0.84); max-width: 460px; }
+  dl { margin-top: 48px; display: grid; gap: 22px; }
+  dt { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+  dd { margin: 6px 0 0; }
+  .social { display: flex; gap: 22px; flex-wrap: wrap; }
+  form { display: grid; gap: 26px; }
+  .honey { position: absolute; left: -9999px; }
+  .campo { display: grid; gap: 8px; }
+  label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); }
+  label span { text-transform: none; letter-spacing: 0; }
+  input, textarea { font: inherit; color: var(--paper); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 10px 0; border-radius: 0; transition: border-color 0.3s var(--ease); }
+  textarea { resize: vertical; min-height: 140px; }
+  input:focus, textarea:focus { outline: none; border-bottom-color: var(--paper); }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+  .nota { font-size: 13px; color: var(--mute); }
+  button { justify-self: start; font: inherit; font-size: 15px; color: var(--ink); background: var(--paper); border: 0; padding: 16px 30px; border-radius: 999px; cursor: pointer; transition: transform 0.3s var(--ease), opacity 0.3s; }
+  button:hover { transform: translateY(-2px); }
+  @media (max-width: 860px) { .contatti { grid-template-columns: 1fr; } }
+</style>
