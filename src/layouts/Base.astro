@@ -7,6 +7,8 @@ import Footer from '../components/Footer.astro';
 import { sito } from '../data/sito';
 import ritratto from '../assets/andreja/sfondo-big-2.webp';
 import '../styles/global.css';
+import frauncesUrl from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
+import interUrl from '@fontsource/inter-tight/files/inter-tight-latin-400-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -29,6 +31,8 @@ const fullTitle = path === '/' ? title : `${title} – Andreja Restek`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
