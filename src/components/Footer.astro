@@ -1,0 +1,29 @@
+---
+import { sito } from '../data/sito';
+const anno = new Date().getFullYear();
+---
+<footer class="wrap">
+  <div class="top">
+    <a href="/" class="brand serif">Andreja Restek</a>
+    <ul>
+      <li><a href={sito.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      <li><a href={sito.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
+      <li><a href={sito.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href={sito.aprNewsUrl} target="_blank" rel="noopener noreferrer">APR News</a></li>
+      <li><a href={sito.adcfUrl} target="_blank" rel="noopener noreferrer">ADCF Onlus</a></li>
+    </ul>
+  </div>
+  <div class="bottom">
+    <span>© {anno} Andreja Restek. Tutte le fotografie sono di Andreja Restek.</span>
+    <a href="/privacy/">Privacy</a>
+  </div>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--line); padding-top: 48px; padding-bottom: 32px; font-size: 13px; color: var(--mute); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; }
+  .brand { font-size: 26px; color: var(--paper); }
+  ul { display: flex; gap: 24px; flex-wrap: wrap; }
+  a:hover { color: var(--paper); }
+  .bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; }
+</style>
