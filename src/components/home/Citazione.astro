@@ -1,12 +1,50 @@
+---
+// Le parole si accendono una alla volta mentre la citazione attraversa lo schermo.
+// Senza JavaScript, o con il movimento ridotto, il testo è semplicemente tutto visibile.
+const testo = 'Non ci è dovuto niente, né storia, né foto, né niente. Questo è l’ultimo bene che loro ci danno e noi dobbiamo essere rispettosi.';
+const parole = testo.split(' ');
+---
 <section class="quote wrap">
-  <blockquote class="serif reveal">
-    <p>“Non ci è dovuto niente, né storia, né foto, né niente. Questo è l’ultimo bene che loro ci danno e noi dobbiamo essere rispettosi.”</p>
-    <footer>— Andreja Restek</footer>
+  <blockquote class="serif" data-citazione style={`--n:${parole.length}`}>
+    <p><span class="hang" aria-hidden="true">“</span><span class="sr-only">“</span>{parole.map((w, i) => (
+      <><span class="w" style={`--i:${i}`}>{w}</span>{i < parole.length - 1 ? ' ' : ''}</>
+    ))}<span class="w" style={`--i:${parole.length - 1}`}>”</span></p>
+    <footer><span class="rule" aria-hidden="true"></span>Andreja Restek</footer>
   </blockquote>
 </section>
 
 <style>
-  .quote { padding-block: clamp(80px, 18vh, 200px); }
+  .quote { padding-block: clamp(96px, 22vh, 240px); }
   blockquote { max-width: 1180px; margin: 0; font-style: italic; font-size: clamp(30px, 3.8vw, 58px); line-height: 1.14; letter-spacing: -0.01em; }
-  footer { margin-top: 28px; font-family: var(--sans); font-style: normal; font-size: 14px; color: var(--mute); }
+  /* Punteggiatura sospesa: la virgoletta esce dal margine e il testo resta allineato. */
+  .hang { display: inline-block; width: 0; margin-left: -0.42em; padding-right: 0.42em; color: var(--accent); }
+  footer { display: flex; align-items: center; gap: 16px; margin-top: 36px; font-family: var(--sans); font-style: normal; font-size: 14px; color: var(--mute); }
+  .rule { width: 32px; height: 1px; background: var(--accent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .w { opacity: clamp(0.14, calc(var(--p, 1) * (var(--n) + 6) - var(--i)), 1); transition: opacity 0.25s linear; }
+  }
 </style>
+
+<script>
+  function initCitazione() {
+    const q = document.querySelector<HTMLElement>('[data-citazione]');
+    if (!q || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = q.getBoundingClientRect();
+      const vh = innerHeight;
+      // 0 quando la citazione entra dal basso, 1 quando ne ha superato il centro.
+      const p = (vh * 0.9 - r.top) / (vh * 0.42 + r.height * 0.5);
+      q.style.setProperty('--p', String(Math.min(1, Math.max(0, p))));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    const ctrl = new AbortController();
+    addEventListener('scroll', onScroll, { passive: true, signal: ctrl.signal });
+    addEventListener('resize', onScroll, { passive: true, signal: ctrl.signal });
+    document.addEventListener('astro:before-swap', () => ctrl.abort(), { once: true });
+  }
+  document.addEventListener('astro:page-load', initCitazione);
+</script>

@@ -23,6 +23,10 @@ const canonical = new URL(path, sito.origin).href;
 const og = await getImage({ src: image, width: 1200, format: 'jpg' });
 const ogUrl = new URL(og.src, sito.origin).href;
 const fullTitle = path === '/' ? title : `${title} – Andreja Restek`;
+// Transizione tra pagine: dissolvenza con un piccolo spostamento verticale (le keyframe sono in global.css).
+const esce = { name: 'pagina-esce', duration: '0.32s', easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fillMode: 'both' };
+const entra = { name: 'pagina-entra', duration: '0.6s', delay: '0.12s', easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fillMode: 'both' };
+const pagina = { forwards: { old: esce, new: entra }, backwards: { old: esce, new: entra } };
 ---
 <!doctype html>
 <html lang="it">
@@ -52,7 +56,7 @@ const fullTitle = path === '/' ? title : `${title} – Andreja Restek`;
   <body>
     <a class="sr-only" href="#contenuto">Vai al contenuto</a>
     <Header path={path} overlay={overlayHeader} />
-    <main id="contenuto">
+    <main id="contenuto" transition:animate={pagina}>
       <slot />
     </main>
     <Footer />

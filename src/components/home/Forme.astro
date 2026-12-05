@@ -26,9 +26,11 @@ const forme = [
     {forme.map((f, i) => (
       <li class="reveal" style={`--i:${i}`}>
         <a href={f.href} {...(f.esterno ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-          <Image src={f.img} alt="" widths={[320, 520, 760]} sizes="(max-width: 700px) 46vw, 20vw" />
+          <Image src={f.img} alt="" widths={[320, 520, 760, 1100]} sizes="(max-width: 560px) 92vw, (max-width: 1000px) 46vw, 40vw" />
+          <span class="segni" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div class="txt">
-            <span class="kicker">{f.etichetta}{f.esterno && ' ↗'}</span>
+            <span class="kicker">{f.etichetta}{f.esterno && <> <span class="arr up">↗</span></>}</span>
             <h3 class="serif">{f.titolo}</h3>
             <p>{f.testo}</p>
           </div>
@@ -44,23 +46,38 @@ const forme = [
   h2 { font-size: clamp(38px, 5vw, 76px); line-height: 1; letter-spacing: -0.02em; }
   em { font-style: italic; }
   .intro p { color: var(--mute); max-width: 560px; }
-  ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-  a { position: relative; display: flex; align-items: flex-end; aspect-ratio: 3 / 4.4; overflow: hidden; background: var(--ink-2); }
-  a :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter 0.8s; filter: grayscale(0.35) brightness(0.85); }
-  a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.92)); }
-  a:hover :global(img), a:focus-visible :global(img) { transform: scale(1.06); filter: none; }
-  .txt { position: relative; z-index: 1; padding: 20px; transition: transform 0.6s var(--ease); }
-  a:hover .txt { transform: translateY(-6px); }
-  h3 { font-size: clamp(22px, 1.9vw, 30px); margin: 8px 0 10px; line-height: 1.05; }
-  .txt p { font-size: 13px; line-height: 1.5; color: rgba(236, 233, 226, 0.82); }
-  @media (max-width: 1000px) {
-    .intro { grid-template-columns: 1fr; }
-    ul { grid-template-columns: repeat(2, 1fr); }
-    li:last-child { grid-column: 1 / -1; }
-    li:last-child a { aspect-ratio: 16 / 10; }
+
+  ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  li:last-child { grid-column: 1 / -1; }
+  a { position: relative; display: flex; align-items: flex-end; height: 100%; aspect-ratio: 3 / 4.2; overflow: hidden; background: var(--ink-2); }
+  li:last-child a { aspect-ratio: 16 / 10; }
+  a :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease), filter 0.9s var(--ease); filter: grayscale(0.4) brightness(0.82); }
+  a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 38%, rgba(0, 0, 0, 0.9)); }
+  .num { position: absolute; z-index: 2; top: 18px; left: 20px; color: rgba(236, 233, 226, 0.75); }
+  .txt { position: relative; z-index: 2; padding: 22px 20px; }
+  h3 { font-size: clamp(24px, 2vw, 32px); margin: 8px 0 10px; line-height: 1.04; }
+  .txt p { font-size: 13.5px; line-height: 1.5; color: rgba(236, 233, 226, 0.84); max-width: 34ch; }
+  .arr.up { color: var(--paper); }
+
+  a:hover :global(img), a:focus-visible :global(img) { transform: scale(1.05); filter: grayscale(0) brightness(0.92); }
+  a:hover .num, a:focus-visible .num { color: var(--accent); }
+
+  /* Da desktop: una striscia di provino. Il fotogramma scelto si allarga, gli altri si stringono. */
+  @media (min-width: 1001px) {
+    ul { display: flex; height: clamp(480px, 70vh, 660px); }
+    li, li:last-child { flex: 1 1 0; min-width: 0; transition: flex-grow 0.9s var(--ease); }
+    a, li:last-child a { aspect-ratio: auto; }
+    ul:has(a:hover, a:focus-visible) li:has(a:hover, a:focus-visible) { flex-grow: 2.4; }
+    .txt { width: 100%; }
+    .txt p { transition: opacity 0.5s var(--ease), transform 0.7s var(--ease); }
+    ul:has(a:hover, a:focus-visible) li:not(:has(a:hover, a:focus-visible)) .txt p { opacity: 0; transform: translateY(8px); }
+    ul:has(a:hover, a:focus-visible) li:not(:has(a:hover, a:focus-visible)) :global(img) { filter: grayscale(1) brightness(0.55); }
   }
   @media (max-width: 560px) {
     ul { grid-template-columns: 1fr; }
-    a, li:last-child a { aspect-ratio: 4 / 3.4; }
+    a, li:last-child a { aspect-ratio: 4 / 3.6; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    li, a :global(img) { transition: none; }
   }
 </style>

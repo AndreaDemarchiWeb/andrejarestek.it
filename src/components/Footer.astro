@@ -1,29 +1,62 @@
 ---
-import { sito } from '../data/sito';
+import { menu, sito } from '../data/sito';
 const anno = new Date().getFullYear();
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 <footer class="wrap">
-  <div class="top">
-    <a href="/" class="brand serif">Andreja Restek</a>
-    <ul>
-      <li><a href={sito.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
-      <li><a href={sito.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
-      <li><a href={sito.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-      <li><a href={sito.aprNewsUrl} target="_blank" rel="noopener noreferrer">APR News</a></li>
-      <li><a href={sito.adcfUrl} target="_blank" rel="noopener noreferrer">ADCF Onlus</a></li>
-    </ul>
+  <div class="cols">
+    <p class="claim serif">Andare a vedere di persona,<br /><em>e raccontarlo con rispetto.</em></p>
+    <nav aria-label="Sito">
+      <p class="kicker">Il sito</p>
+      <ul>{menu.map((m) => <li><a href={m.href}>{m.label}</a></li>)}</ul>
+    </nav>
+    <div>
+      <p class="kicker">Altrove</p>
+      <ul>
+        <li><a href={sito.aprNewsUrl} {...ext}>APR News <span class="arr up" aria-hidden="true">↗</span></a></li>
+        <li><a href={sito.adcfUrl} {...ext}>ADCF Onlus <span class="arr up" aria-hidden="true">↗</span></a></li>
+        <li><a href={sito.social.instagram} {...ext}>Instagram <span class="arr up" aria-hidden="true">↗</span></a></li>
+        <li><a href={sito.social.facebook} {...ext}>Facebook <span class="arr up" aria-hidden="true">↗</span></a></li>
+        <li><a href={sito.social.linkedin} {...ext}>LinkedIn <span class="arr up" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
   </div>
+
+  <a href="/" class="firma serif" aria-label="Andreja Restek, home"><span>Andreja</span> <em>Restek</em></a>
+
   <div class="bottom">
     <span>© {anno} Andreja Restek. Tutte le fotografie sono di Andreja Restek.</span>
-    <a href="/privacy/">Privacy</a>
+    <span class="r">
+      <a href="/privacy/">Privacy</a>
+      <a href="#contenuto" class="su">Torna su <span class="arr up" aria-hidden="true">↑</span></a>
+    </span>
   </div>
 </footer>
 
 <style>
-  footer { border-top: 1px solid var(--line); padding-top: 48px; padding-bottom: 32px; font-size: 13px; color: var(--mute); }
-  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; }
-  .brand { font-size: 26px; color: var(--paper); }
-  ul { display: flex; gap: 24px; flex-wrap: wrap; }
-  a:hover { color: var(--paper); }
-  .bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; }
+  footer { border-top: 1px solid var(--line); padding-top: clamp(56px, 10vh, 104px); padding-bottom: 28px; font-size: 14px; color: var(--mute); overflow: hidden; }
+  .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px 4vw; }
+  .claim { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; color: var(--paper); }
+  .claim em { font-style: italic; color: var(--mute); }
+  .kicker { margin-bottom: 18px; }
+  ul { display: grid; gap: 8px; }
+  ul a { color: var(--paper); opacity: 0.78; transition: opacity 0.3s; }
+  ul a:hover, ul a:focus-visible { opacity: 1; }
+  /* La firma occupa tutta la larghezza: dimensionata sul viewport, non sul contenitore. */
+  .firma {
+    display: block; margin: clamp(56px, 10vh, 112px) 0 clamp(20px, 3vh, 32px); white-space: nowrap;
+    font-size: calc((100vw - 2 * var(--gutter)) * 0.21); line-height: 0.8; letter-spacing: -0.045em;
+    /* Taglio ottico fisso: le proporzioni restano identiche a ogni larghezza di schermo. */
+    font-variation-settings: 'opsz' 144;
+    color: var(--paper); transition: color 0.6s var(--ease);
+  }
+  .firma em { font-style: italic; }
+  .firma:hover { color: rgba(236, 233, 226, 0.9); }
+  .bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; }
+  .r { display: flex; gap: 28px; }
+  .bottom a:hover { color: var(--paper); }
+  @media (max-width: 860px) {
+    .cols { grid-template-columns: 1fr 1fr; }
+    .claim { grid-column: 1 / -1; }
+  }
 </style>

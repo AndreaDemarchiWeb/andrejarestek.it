@@ -7,7 +7,7 @@ const { id, titolo } = Astro.props;
 ---
 <div class="player" data-tedx data-id={id} data-titolo={titolo}>
   <Image src={poster} alt="" widths={[640, 1280]} sizes="(max-width: 900px) 92vw, 60vw" loading="lazy" />
-  <button type="button" aria-label="Guarda il talk" data-play><span class="ico" aria-hidden="true"></span></button>
+  <button type="button" aria-label="Guarda il talk" data-play><span class="pill" aria-hidden="true"><span class="ico"></span><span class="lbl">Guarda il talk</span></span></button>
   <span class="badge"><b>TEDx</b> Torino Studio</span>
   <template data-embed>
     <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`} title={titolo} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
@@ -16,19 +16,29 @@ const { id, titolo } = Astro.props;
 
 <style>
   .player { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
-  .player :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), opacity 0.4s; opacity: 0.85; }
-  .player:hover :global(img) { transform: scale(1.02); opacity: 1; }
+  .player :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease), opacity 0.6s; opacity: 0.78; }
+  .player:hover :global(img) { transform: scale(1.025); opacity: 0.95; }
+  .player::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.55)); }
   button {
     position: absolute; inset: 0; width: 100%; background: transparent; border: 0; cursor: pointer;
     display: grid; place-items: center;
   }
-  .ico {
-    width: clamp(64px, 8vw, 96px); aspect-ratio: 1; border-radius: 50%; background: var(--paper);
-    display: grid; place-items: center; transition: transform 0.5s var(--ease);
+  button { z-index: 1; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 18px; padding: 8px 28px 8px 8px; border-radius: 999px;
+    background: rgba(14, 14, 14, 0.42); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(236, 233, 226, 0.18); transition: background 0.5s var(--ease), border-color 0.5s;
   }
-  .ico::before { content: ''; margin-left: 6px; border-left: 22px solid var(--ink); border-block: 14px solid transparent; }
-  button:hover .ico, button:focus-visible .ico { transform: scale(1.08); }
-  .badge { position: absolute; left: 18px; bottom: 16px; font-size: 12px; letter-spacing: 0.08em; pointer-events: none; }
+  .ico {
+    width: clamp(56px, 6vw, 76px); aspect-ratio: 1; border-radius: 50%; background: var(--paper);
+    display: grid; place-items: center; transition: transform 0.6s var(--ease), background 0.4s;
+  }
+  .ico::before { content: ''; margin-left: 5px; border-left: 18px solid var(--ink); border-block: 11px solid transparent; }
+  .lbl { font-size: 15px; letter-spacing: 0.01em; color: var(--paper); }
+  button:hover .pill, button:focus-visible .pill { background: rgba(14, 14, 14, 0.62); border-color: rgba(236, 233, 226, 0.4); }
+  button:hover .ico, button:focus-visible .ico { transform: scale(1.06); }
+  @media (max-width: 600px) { .pill { padding-right: 8px; } .lbl { display: none; } }
+  .badge { position: absolute; z-index: 1; left: 18px; bottom: 16px; font-size: 12px; letter-spacing: 0.08em; pointer-events: none; }
   .badge b { color: #e62b1e; }
   .player :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 </style>

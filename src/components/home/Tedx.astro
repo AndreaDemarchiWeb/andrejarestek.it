@@ -10,7 +10,7 @@ import { sito } from '../../data/sito';
     </div>
     <p>Il suo talk TEDx: cosa significa essere testimoni dei conflitti, e perché la verità va difesa.</p>
   </div>
-  <div class="reveal">
+  <div class="schermo">
     <TedxPlayer id={sito.tedxId} titolo="Raccontare la guerra e proteggere la verità – Andreja Restek, TEDxTorinoStudio" />
   </div>
 </section>
@@ -20,4 +20,11 @@ import { sito } from '../../data/sito';
   .head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 28px; flex-wrap: wrap; }
   h2 { font-size: clamp(32px, 4vw, 60px); line-height: 1.02; margin-top: 16px; }
   .head > p { color: var(--mute); font-size: 15px; max-width: 340px; }
+  /* Lo schermo si apre mentre entra nella vista, come una sala che si oscura. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .schermo { animation: apri linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+      @keyframes apri { from { clip-path: inset(7% 9% 7% 9%); } to { clip-path: inset(0); } }
+    }
+  }
 </style>

@@ -38,8 +38,8 @@ const grandi = await Promise.all(foto.map((f) => getImage({ src: f.src, width: 2
   </div>
 
   <nav class="altri wrap" aria-label="Altri luoghi">
-    <a href={`/galleria/${prec.id}/`}><span class="kicker">Precedente</span><span class="serif">{prec.data.titolo}</span></a>
-    <a href={`/galleria/${succ.id}/`} class="r"><span class="kicker">Successivo</span><span class="serif">{succ.data.titolo}</span></a>
+    <a href={`/galleria/${prec.id}/`}><span class="kicker">← Precedente</span><span class="serif">{prec.data.titolo}</span></a>
+    <a href={`/galleria/${succ.id}/`} class="r"><span class="kicker">Successivo →</span><span class="serif">{succ.data.titolo}</span></a>
   </nav>
 
   <Lightbox />
@@ -49,7 +49,7 @@ const grandi = await Promise.all(foto.map((f) => getImage({ src: f.src, width: 2
   .head { padding-top: clamp(40px, 8vh, 96px); padding-bottom: clamp(32px, 6vh, 64px); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px 24px; }
   .back { grid-column: 1 / -1; font-size: 14px; color: var(--mute); }
   .back:hover { color: var(--paper); }
-  h1 { font-size: clamp(52px, 9vw, 140px); line-height: 0.9; letter-spacing: -0.03em; }
+  h1 { font-size: clamp(52px, 9vw, 140px); line-height: 0.9; letter-spacing: -0.03em; width: fit-content; }
   .count { color: var(--mute); font-size: 14px; padding-bottom: 12px; }
   .masonry { columns: 3 320px; column-gap: clamp(10px, 1.4vw, 18px); }
   .masonry a { display: block; margin-bottom: clamp(10px, 1.4vw, 18px); break-inside: avoid; overflow: hidden; background: var(--ink-2); cursor: zoom-in; }
@@ -57,6 +57,8 @@ const grandi = await Promise.all(foto.map((f) => getImage({ src: f.src, width: 2
   .masonry a:hover :global(img) { transform: scale(1.03); }
   .altri { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); margin-top: 10vh; }
   .altri a { padding: 40px 0 56px; display: grid; gap: 8px; }
+  .altri a:hover .kicker { color: var(--accent); }
+  .altri .kicker { transition: color 0.4s; }
   .altri .r { text-align: right; border-left: 1px solid var(--line); }
   .altri .serif { font-size: clamp(28px, 3.6vw, 52px); transition: color 0.3s; }
   .altri a:hover .serif { color: var(--mute); }

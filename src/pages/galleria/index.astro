@@ -18,11 +18,13 @@ const totale = gallerie.reduce((n, g) => n + g.data.foto.length, 0);
       <li class="reveal">
         <a href={`/galleria/${g.id}/`} data-luogo={g.id}>
           <div class="frame">
-            <Image src={g.data.copertina} alt="" widths={[360, 560, 800]} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" loading={i < 3 ? 'eager' : 'lazy'} transition:name={`copertina-${g.id}`} />
+            <Image src={g.data.copertina} alt="" widths={[360, 560, 800]} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" loading={i < 3 ? 'eager' : 'lazy'} />
+            <span class="segni" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </div>
           <div class="meta">
-            <h2 class="serif">{g.data.titolo}</h2>
-            <span>{g.data.foto.length} foto</span>
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h2 class="serif" transition:name={`titolo-${g.id}`}>{g.data.titolo}</h2>
+            <span class="cnt">{g.data.foto.length} foto</span>
           </div>
         </a>
       </li>
@@ -35,12 +37,15 @@ const totale = gallerie.reduce((n, g) => n + g.data.foto.length, 0);
   h1 { font-size: clamp(44px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.025em; margin: 18px 0 22px; }
   .lead { color: var(--mute); max-width: 520px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px) clamp(12px, 1.6vw, 22px); padding-bottom: 14vh; }
-  .frame { overflow: hidden; aspect-ratio: 4 / 5; background: var(--ink-2); }
-  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter 0.6s; filter: grayscale(0.25); }
+  .frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--ink-2); }
+  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease), filter 0.8s var(--ease); filter: grayscale(0.3) brightness(0.92); }
   a:hover .frame :global(img), a:focus-visible .frame :global(img) { transform: scale(1.045); filter: none; }
-  .meta { display: flex; justify-content: space-between; align-items: baseline; padding-top: 14px; border-top: 1px solid var(--line); margin-top: 14px; }
-  h2 { font-size: clamp(24px, 2.2vw, 32px); }
-  .meta span { font-size: 13px; color: var(--mute); }
+  .meta { display: grid; grid-template-columns: 2.6em 1fr auto; align-items: baseline; padding-top: 14px; border-top: 1px solid var(--line); margin-top: 14px; transition: border-color 0.5s; }
+  a:hover .meta, a:focus-visible .meta { border-color: rgba(236, 233, 226, 0.5); }
+  a:hover .num, a:focus-visible .num { color: var(--accent); }
+  .num { transition: color 0.4s; }
+  h2 { font-size: clamp(24px, 2.2vw, 32px); width: fit-content; }
+  .cnt { font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
   @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
 </style>
