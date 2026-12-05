@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { sito } from '../data/sito';
+import { premi } from '../data/premi';
+import { mostre } from '../data/mostre';
+import { pubblicazioni } from '../data/pubblicazioni';
+import { testate } from '../data/testate';
+import campo from '../assets/home/foto-riparo.webp';
+import palco from '../assets/andreja/andreja-microfono.jpeg';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Andreja Restek',
+  jobTitle: 'Giornalista e fotoreporter',
+  url: sito.origin + '/',
+  homeLocation: { '@type': 'Place', name: 'Torino' },
+  sameAs: Object.values(sito.social),
+};
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+<Base title="Chi è" description="Andreja Restek, giornalista e fotoreporter di origine croata con sede a Torino: fondatrice di APR News, presidente della Onlus ADCF, premi e mostre in Italia e all'estero." image={campo}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+
+  <section class="intro wrap" id="biografia">
+    <div class="head">
+      <p class="kicker">Chi è</p>
+      <h1 class="serif">Giornalista, fotoreporter, documentarista dei conflitti internazionali.</h1>
+    </div>
+    <figure class="ph reveal">
+      <Image src={campo} alt="Andreja Restek al lavoro sul campo, in Siria" widths={[600, 1000, 1400]} sizes="(max-width: 900px) 92vw, 50vw" loading="eager" />
+    </figure>
+    <div class="bio">
+      <div class="reveal">
+        <h2 class="kicker">Giornalista e fotografa</h2>
+        <p>Andreja Restek è una giornalista fotoreporter di origine croata con sede a Torino. Ha dedicato la sua carriera a documentare e portare alla luce storie spesso trascurate in tutto il mondo.</p>
+        <p>È la fondatrice e direttrice di <a class="link" href={sito.aprNewsUrl} {...ext}>APR News</a>, quotidiano online che segue il fenomeno del terrorismo e dei gruppi terroristici globali, con inchieste indipendenti su traffici illeciti e diritti umani.</p>
+      </div>
+      <div class="reveal">
+        <h2 class="kicker">L’impegno globale</h2>
+        <p>Con oltre vent’anni di esperienza nel giornalismo, si è specializzata nell’osservazione diretta delle zone di conflitto: Siria, Ucraina, Crimea, Libano, Iraq, Iran, Russia, Balcani e Africa. Ha testimoniato guerre, rotte dei rifugiati e carestie, cercando di comprenderne le conseguenze sulla popolazione.</p>
+        <p>Il suo lavoro di fotoreporter è stato premiato in Italia e all’estero ed esposto in mostre in tutto il mondo. È da anni membro dell’International Federation of Journalists (IFJ) e di Environmental Peacebuilding.</p>
+      </div>
+      <div class="reveal">
+        <h2 class="kicker">L’impegno umanitario</h2>
+        <p>È presidente e fondatrice della Onlus <a class="link" href={sito.adcfUrl} {...ext}>“L’ambulanza dal cuore forte” – ADCF</a>, costituita nel 2013 per portare aiuti umanitari e soccorso nelle zone colpite da calamità e guerre.</p>
+        <p>Ha ideato e organizzato la mostra “In Prima Linea, Donne fotoreporter in luoghi di guerra”, che ha attirato oltre 31.000 visitatori ed è stata recensita da 150 testate in tutto il mondo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cuore wrap">
+    <figure class="reveal">
+      <Image src={palco} alt="Andreja Restek durante un incontro pubblico" widths={[600, 1000, 1400]} sizes="(max-width: 900px) 92vw, 46vw" />
+    </figure>
+    <blockquote class="serif reveal">
+      <p>Avere “un cuore forte”, in Siria, significa essere coraggiosi. Un combattente, un giorno, ha definito Andreja una donna dal cuore forte.</p>
+    </blockquote>
+  </section>
+
+  <section class="liste paper wrap">
+    <div id="premi" class="reveal">
+      <h2 class="kicker">Premi e riconoscimenti</h2>
+      <ul>{premi.map((p) => <li><span>{p.titolo}</span><small>{[p.dettaglio, p.anni].filter(Boolean).join(' · ')}</small></li>)}</ul>
+    </div>
+    <div id="mostre" class="reveal">
+      <h2 class="kicker">Mostre</h2>
+      <ul>{mostre.map((m) => <li><span>{m.titolo}{m.nota && <em>{m.nota}</em>}</span><small>{[m.luogo, m.anno].filter(Boolean).join(', ')}</small></li>)}</ul>
+    </div>
+    <div id="pubblicazioni" class="reveal">
+      <h2 class="kicker">Libri e film</h2>
+      <ul>{pubblicazioni.map((p) => <li><span>{p.titolo}</span><small>{p.tipo}</small></li>)}</ul>
+      <a class="link" href="/pubblicazioni/">Tutte le pubblicazioni</a>
+    </div>
+    <div class="press reveal">
+      <h2 class="kicker">Ha collaborato con</h2>
+      <ul>{testate.map((t) => <li><img src={t.logo} alt={t.nome} height="22" loading="lazy" /></li>)}</ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw 6vw; padding-top: clamp(56px, 10vh, 120px); padding-bottom: clamp(64px, 12vh, 140px); }
+  .head { grid-column: 1 / -1; }
+  h1 { font-size: clamp(38px, 5.6vw, 88px); line-height: 1; letter-spacing: -0.025em; margin-top: 18px; max-width: 1100px; }
+  .ph { position: sticky; top: 96px; align-self: start; overflow: hidden; }
+  .ph :global(img) { width: 100%; height: auto; }
+  .bio { display: grid; gap: 56px; }
+  .bio h2 { margin-bottom: 16px; }
+  .bio p { color: rgba(236, 233, 226, 0.84); margin-bottom: 16px; }
+  .cuore { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6vw; align-items: center; padding-bottom: clamp(80px, 14vh, 160px); }
+  .cuore :global(img) { width: 100%; height: auto; filter: grayscale(1); }
+  blockquote { margin: 0; font-style: italic; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.16; }
+  .liste { display: grid; grid-template-columns: 1fr 1fr; gap: 72px 6vw; padding-block: clamp(72px, 13vh, 150px); }
+  .liste h2 { margin-bottom: 22px; }
+  .liste li { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid rgba(14, 14, 14, 0.16); line-height: 1.4; }
+  .liste small { color: #6a665f; font-size: 13px; text-align: right; max-width: 240px; }
+  .liste em { display: block; font-style: normal; font-size: 13px; color: #6a665f; margin-top: 2px; }
+  #mostre { grid-row: span 2; }
+  #pubblicazioni .link { margin-top: 20px; }
+  .press { grid-column: 1 / -1; }
+  .press ul { display: flex; gap: clamp(20px, 3.2vw, 48px); flex-wrap: wrap; align-items: center; }
+  .press li { display: block; border: 0; padding: 0; }
+  .press img { height: 22px; width: auto; filter: grayscale(1); opacity: 0.65; }
+  @media (max-width: 900px) {
+    .intro, .cuore, .liste { grid-template-columns: 1fr; }
+    .ph { position: static; }
+    #mostre { grid-row: auto; }
+  }
+</style>
