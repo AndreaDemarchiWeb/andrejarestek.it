@@ -1,0 +1,23 @@
+---
+import TedxPlayer from '../TedxPlayer.astro';
+import { sito } from '../../data/sito';
+---
+<section class="talk wrap">
+  <div class="head reveal">
+    <div>
+      <p class="kicker">Sul palco · TEDxTorinoStudio</p>
+      <h2 class="serif">Raccontare la guerra<br />e proteggere la verità</h2>
+    </div>
+    <p>Il suo talk TEDx: cosa significa essere testimoni dei conflitti, e perché la verità va difesa.</p>
+  </div>
+  <div class="reveal">
+    <TedxPlayer id={sito.tedxId} titolo="Raccontare la guerra e proteggere la verità – Andreja Restek, TEDxTorinoStudio" />
+  </div>
+</section>
+
+<style>
+  .talk { padding-top: clamp(48px, 8vh, 96px); padding-bottom: clamp(48px, 10vh, 120px); }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 28px; flex-wrap: wrap; }
+  h2 { font-size: clamp(32px, 4vw, 60px); line-height: 1.02; margin-top: 16px; }
+  .head > p { color: var(--mute); font-size: 15px; max-width: 340px; }
+</style>

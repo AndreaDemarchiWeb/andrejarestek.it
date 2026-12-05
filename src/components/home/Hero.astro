@@ -1,0 +1,65 @@
+---
+import { getImage } from 'astro:assets';
+import ritratto from '../../assets/andreja/sfondo-big-2.webp';
+import ritrattoMobile from '../../assets/andreja/mobile-bg-prova.webp';
+
+const widths = [1280, 1920, 2560];
+const avif = await getImage({ src: ritratto, widths, format: 'avif' });
+const webp = await getImage({ src: ritratto, widths, format: 'webp' });
+const mobile = await getImage({ src: ritrattoMobile, widths: [600, 900, 1200], format: 'webp' });
+---
+<section class="hero" data-hero>
+  <picture class="bg">
+    <source media="(max-width: 760px)" srcset={mobile.srcSet.attribute} sizes="100vw" type="image/webp" />
+    <source srcset={avif.srcSet.attribute} sizes="100vw" type="image/avif" />
+    <img src={webp.src} srcset={webp.srcSet.attribute} sizes="100vw" alt="Ritratto di Andreja Restek" width={ritratto.width} height={ritratto.height} loading="eager" fetchpriority="high" decoding="async" />
+  </picture>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="in wrap">
+    <p class="kicker l1">Torino · dal campo, da vent'anni</p>
+    <h1 class="serif l2">Andreja Restek</h1>
+    <p class="roles l3">Giornalista, fotoreporter, autrice.<br /><span>Racconta i conflitti, le crisi umanitarie e chi le attraversa.</span></p>
+    <a href="#lavoro" class="scroll l4">Scopri il suo lavoro <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
+  .bg, .bg img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bg { z-index: -2; }
+  .bg img { object-fit: cover; object-position: 72% center; }
+  .shade {
+    position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.35) 45%, rgba(10, 10, 10, 0) 70%),
+      linear-gradient(180deg, rgba(14, 14, 14, 0) 55%, rgba(14, 14, 14, 1) 100%);
+  }
+  .in { padding-bottom: clamp(48px, 10vh, 110px); max-width: 1100px; }
+  h1 { font-size: clamp(60px, 10vw, 168px); line-height: 0.9; letter-spacing: -0.035em; margin: 20px 0 26px; }
+  .roles { font-size: clamp(18px, 1.7vw, 23px); line-height: 1.5; }
+  .roles span { color: var(--mute); }
+  .scroll { display: inline-flex; gap: 10px; margin-top: 40px; font-size: 14px; color: var(--mute); transition: color 0.3s; }
+  .scroll:hover { color: var(--paper); }
+
+  @media (max-width: 760px) {
+    .bg img { object-position: center top; }
+    .shade { background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0) 35%, rgba(14, 14, 14, 0.96) 78%); }
+  }
+
+  /* Entrata morbida del testo e leggera profondità della foto mentre si scorre. */
+  @media (prefers-reduced-motion: no-preference) {
+    .l1, .l2, .l3, .l4 { animation: rise 1.1s var(--ease) both; }
+    .l2 { animation-delay: 0.08s; }
+    .l3 { animation-delay: 0.2s; }
+    .l4 { animation-delay: 0.32s; }
+    .bg img { animation: settle 2.2s var(--ease) both; }
+    @supports (animation-timeline: scroll()) {
+      .bg { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+      .in { animation: fade-up linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+    @keyframes settle { from { transform: scale(1.06); } }
+    @keyframes drift { to { transform: translateY(18vh); } }
+    @keyframes fade-up { to { opacity: 0; transform: translateY(-6vh); } }
+  }
+</style>

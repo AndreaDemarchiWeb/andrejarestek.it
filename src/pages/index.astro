@@ -1,6 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Forme from '../components/home/Forme.astro';
+import Tedx from '../components/home/Tedx.astro';
+import Citazione from '../components/home/Citazione.astro';
+import Libro from '../components/home/Libro.astro';
+import Riconoscimenti from '../components/home/Riconoscimenti.astro';
+import Contatto from '../components/home/Contatto.astro';
 ---
-<Base title="Andreja Restek – Giornalista, fotoreporter, autrice" description="Andreja Restek, giornalista e fotoreporter: reportage dalle zone di conflitto, libri, mostre e incontri pubblici." overlayHeader>
-  <section class="wrap reveal" style="min-height:60vh;padding-top:120px"><h1 class="serif">Andreja Restek</h1></section>
+<Base
+  title="Andreja Restek – Giornalista, fotoreporter, autrice"
+  description="Andreja Restek, giornalista e fotoreporter: reportage dalle zone di conflitto, libri, mostre, incontri pubblici e il talk TEDx “Raccontare la guerra e proteggere la verità”."
+  overlayHeader
+>
+  <Hero />
+  <Forme />
+  <Tedx />
+  <Citazione />
+  <Libro />
+  <Riconoscimenti />
+  <Contatto />
 </Base>

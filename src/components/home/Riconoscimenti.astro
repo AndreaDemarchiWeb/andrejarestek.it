@@ -1,0 +1,48 @@
+---
+import { premi } from '../../data/premi';
+import { mostre } from '../../data/mostre';
+import { testate } from '../../data/testate';
+
+const premiHome = premi.filter((p) => p.inEvidenza);
+const mostreHome = mostre.filter((m) => m.inEvidenza);
+---
+<section class="proof paper wrap" data-riconoscimenti>
+  <div class="col reveal">
+    <p class="kicker">Riconoscimenti</p>
+    <ul data-premi>
+      {premiHome.map((p, i) => (
+        <li><span class:list={[{ big: i === 0 }]}>{p.titolo}</span><small>{p.anni ?? p.dettaglio}</small></li>
+      ))}
+    </ul>
+  </div>
+  <div class="col reveal">
+    <p class="kicker">Mostre</p>
+    <ul>
+      {mostreHome.map((m, i) => (
+        <li><span class:list={[{ big: i === 0 }]}>{m.titolo}</span><small>{[m.luogo, m.anno].filter(Boolean).join(', ')}</small></li>
+      ))}
+    </ul>
+  </div>
+  <div class="more"><a class="link" href="/chi-e/">Carriera, premi e mostre</a></div>
+  <div class="press">
+    <small>Ha collaborato con</small>
+    <ul>
+      {testate.map((t) => <li><img src={t.logo} alt={t.nome} height="22" loading="lazy" /></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .proof { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw 6vw; padding-block: clamp(72px, 13vh, 150px); }
+  .kicker { margin-bottom: 24px; }
+  .col li { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: baseline; padding: 16px 0; border-top: 1px solid rgba(14, 14, 14, 0.16); line-height: 1.35; }
+  .col small { color: #6a665f; font-size: 13px; text-align: right; max-width: 220px; }
+  .big { font-family: var(--serif); font-weight: 300; font-size: clamp(20px, 1.8vw, 25px); }
+  .more { grid-column: 1 / -1; }
+  .press { grid-column: 1 / -1; display: flex; gap: 4vw; flex-wrap: wrap; align-items: center; padding-top: 32px; border-top: 1px solid rgba(14, 14, 14, 0.16); }
+  .press small { color: #6a665f; font-size: 12px; }
+  .press ul { display: flex; gap: clamp(20px, 3.2vw, 48px); flex-wrap: wrap; align-items: center; }
+  .press img { height: 22px; width: auto; filter: grayscale(1); opacity: 0.65; transition: opacity 0.3s; }
+  .press img:hover { opacity: 1; }
+  @media (max-width: 800px) { .proof { grid-template-columns: 1fr; } }
+</style>

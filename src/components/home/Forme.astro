@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { sito } from '../../data/sito';
+import campo from '../../assets/home/foto-riparo.webp';
+import etiopia from '../../assets/home/etiopia-fineart.webp';
+import libro from '../../assets/libri/la-solitudine-della-verita.webp';
+import mostre from '../../assets/home/andreja-stampa-ups.webp';
+import adcf from '../../assets/home/adcf-upsc-crop.webp';
+
+const luoghi = (await getCollection('gallerie')).length;
+const forme = [
+  { etichetta: 'Giornalismo', titolo: 'APR News', testo: 'Fondatrice e direttrice del quotidiano online su terrorismo, traffici illeciti e diritti umani.', href: sito.aprNewsUrl, esterno: true, img: campo },
+  { etichetta: 'Fotografia', titolo: `${luoghi} luoghi`, testo: "Dalla Siria all'Ucraina, dall'Etiopia alla Mongolia. E una selezione Fine Art da stampare.", href: '/galleria/', img: etiopia },
+  { etichetta: 'Pubblicazioni', titolo: 'Parole e immagini', testo: '“La solitudine della verità”, “Siria dove dio ha finito le lacrime”, cataloghi e volumi collettivi.', href: '/pubblicazioni/', img: libro },
+  { etichetta: 'Mostre', titolo: 'Da Torino a Pechino', testo: 'Palazzo Madama, Parlamento Europeo, Aleppo Photo Festival.', href: '/chi-e/#mostre', img: mostre },
+  { etichetta: 'Impegno', titolo: 'Un cuore forte', testo: "Presidente e fondatrice della Onlus “L'ambulanza dal cuore forte”: aiuti nelle zone di guerra e calamità.", href: sito.adcfUrl, esterno: true, img: adcf },
+];
+---
+<section class="forme wrap" id="lavoro">
+  <div class="intro">
+    <h2 class="serif reveal">Un solo sguardo,<br /><em>molte forme.</em></h2>
+    <p class="reveal">Articoli di attualità e geopolitica, reportage fotografici, libri, mostre, incontri pubblici e impegno umanitario. Forme diverse dello stesso lavoro: andare a vedere di persona, e raccontarlo con rispetto.</p>
+  </div>
+  <ul data-forme>
+    {forme.map((f, i) => (
+      <li class="reveal" style={`--i:${i}`}>
+        <a href={f.href} {...(f.esterno ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+          <Image src={f.img} alt="" widths={[320, 520, 760]} sizes="(max-width: 700px) 46vw, 20vw" />
+          <div class="txt">
+            <span class="kicker">{f.etichetta}{f.esterno && ' ↗'}</span>
+            <h3 class="serif">{f.titolo}</h3>
+            <p>{f.testo}</p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .forme { padding-top: clamp(80px, 16vh, 180px); padding-bottom: clamp(48px, 8vh, 96px); }
+  .intro { display: grid; grid-template-columns: 1fr 1.3fr; gap: 6vw; align-items: end; margin-bottom: clamp(40px, 8vh, 88px); }
+  h2 { font-size: clamp(38px, 5vw, 76px); line-height: 1; letter-spacing: -0.02em; }
+  em { font-style: italic; }
+  .intro p { color: var(--mute); max-width: 560px; }
+  ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  a { position: relative; display: flex; align-items: flex-end; aspect-ratio: 3 / 4.4; overflow: hidden; background: var(--ink-2); }
+  a :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter 0.8s; filter: grayscale(0.35) brightness(0.85); }
+  a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.92)); }
+  a:hover :global(img), a:focus-visible :global(img) { transform: scale(1.06); filter: none; }
+  .txt { position: relative; z-index: 1; padding: 20px; transition: transform 0.6s var(--ease); }
+  a:hover .txt { transform: translateY(-6px); }
+  h3 { font-size: clamp(22px, 1.9vw, 30px); margin: 8px 0 10px; line-height: 1.05; }
+  .txt p { font-size: 13px; line-height: 1.5; color: rgba(236, 233, 226, 0.82); }
+  @media (max-width: 1000px) {
+    .intro { grid-template-columns: 1fr; }
+    ul { grid-template-columns: repeat(2, 1fr); }
+    li:last-child { grid-column: 1 / -1; }
+    li:last-child a { aspect-ratio: 16 / 10; }
+  }
+  @media (max-width: 560px) {
+    ul { grid-template-columns: 1fr; }
+    a, li:last-child a { aspect-ratio: 4 / 3.4; }
+  }
+</style>

@@ -1,0 +1,51 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { loadPage } from './helpers.mjs';
+
+const home = () => loadPage('/');
+
+test('hero portrait loads first and the title is her name', () => {
+  const doc = home();
+  const hero = doc.querySelector('[data-hero] img');
+  assert.ok(hero, 'hero image');
+  assert.equal(hero.getAttribute('fetchpriority'), 'high');
+  assert.notEqual(hero.getAttribute('loading'), 'lazy');
+  assert.equal(doc.querySelector('h1').text.trim(), 'Andreja Restek');
+});
+
+test('"molte forme" has the five facets with the right links', () => {
+  const items = home().querySelectorAll('[data-forme] a');
+  const hrefs = items.map((a) => a.getAttribute('href'));
+  assert.equal(items.length, 5);
+  assert.equal(hrefs[0], 'https://www.aprnews.it/');
+  assert.match(items[0].getAttribute('rel') ?? '', /noopener/);
+  assert.deepEqual(hrefs.slice(1, 4), ['/galleria/', '/pubblicazioni/', '/chi-e/#mostre']);
+  assert.equal(hrefs[4], 'http://www.ambulanzadalcuoreforte.com/');
+});
+
+test('TEDx video is not embedded until play is pressed', () => {
+  const doc = home();
+  // An iframe inside <template> is inert until cloned by the click handler.
+  const live = doc.querySelectorAll('iframe').filter((f) => !f.closest('template'));
+  assert.equal(live.length, 0);
+  const btn = doc.querySelectorAll('button').find((b) => b.getAttribute('aria-label') === 'Guarda il talk');
+  assert.ok(btn, 'play button');
+  assert.match(doc.toString(), /youtube-nocookie\.com\/embed\/j14e2cqF4D0/);
+});
+
+test('home awards show only highlighted items and link to the full list', () => {
+  const doc = home();
+  const premi = doc.querySelectorAll('[data-premi] li');
+  assert.equal(premi.length, 4);
+  assert.ok(doc.querySelector('[data-riconoscimenti] a[href="/chi-e/"]'));
+});
+
+test('new book block links to the publications page', () => {
+  const libro = home().querySelector('[data-libro]');
+  assert.match(libro.text, /La solitudine della verità/);
+  assert.ok(libro.querySelector('a[href="/pubblicazioni/"]'));
+});
+
+test('no pushy call to action', () => {
+  assert.doesNotMatch(home().querySelector('main').text, /invita/i);
+});
