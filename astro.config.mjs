@@ -6,5 +6,5 @@ export default defineConfig({
   site: 'https://andrejarestek.com',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !/\/(404|grazie)\/$/.test(page) })],
 });

@@ -4,3 +4,190 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Vecchi indirizzi del sito (prima del redesign) → nuove pagine, 301 permanenti.
+# Le regole delle singole gallerie vengono prima di /pages/gallery/*.
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/cina"
+  to = "/galleria/cina/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/cina/*"
+  to = "/galleria/cina/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/covid"
+  to = "/galleria/covid-19/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/covid/*"
+  to = "/galleria/covid-19/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/crimea"
+  to = "/galleria/crimea/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/crimea/*"
+  to = "/galleria/crimea/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/donne"
+  to = "/galleria/donne/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/donne/*"
+  to = "/galleria/donne/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/etiopia"
+  to = "/galleria/etiopia/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/etiopia/*"
+  to = "/galleria/etiopia/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/iraq"
+  to = "/galleria/iraq/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/iraq/*"
+  to = "/galleria/iraq/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/libano"
+  to = "/galleria/libano/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/libano/*"
+  to = "/galleria/libano/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/mongolia"
+  to = "/galleria/mongolia/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/mongolia/*"
+  to = "/galleria/mongolia/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/rifugiati"
+  to = "/galleria/rifugiati/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/rifugiati/*"
+  to = "/galleria/rifugiati/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/russia"
+  to = "/galleria/russia/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/russia/*"
+  to = "/galleria/russia/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/sierra-leone"
+  to = "/galleria/sierra-leone/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/sierra-leone/*"
+  to = "/galleria/sierra-leone/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/syria"
+  to = "/galleria/siria/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/syria/*"
+  to = "/galleria/siria/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/turchia"
+  to = "/galleria/turchia/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/turchia/*"
+  to = "/galleria/turchia/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/ucraina"
+  to = "/galleria/ucraina/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/sub-gallery/ucraina/*"
+  to = "/galleria/ucraina/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery"
+  to = "/galleria/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/gallery/*"
+  to = "/galleria/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/fine-art"
+  to = "/fine-art/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/fine-art/*"
+  to = "/fine-art/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/articles"
+  to = "/chi-e/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/articles/*"
+  to = "/chi-e/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/contacts"
+  to = "/pubblicazioni/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/contacts/*"
+  to = "/pubblicazioni/"
+  status = 301

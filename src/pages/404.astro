@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import foto from '../assets/home/etiopia-fineart.webp';
+---
+<Base title="Pagina non trovata" description="La pagina che cercavi non esiste o è stata spostata.">
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="nf">
+    <Image class="bg" src={foto} alt="" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" />
+    <div class="wrap txt">
+      <p class="kicker">Errore 404</p>
+      <h1 class="serif">Questa pagina<br /><em>non c’è più.</em></h1>
+      <p>Il sito è stato rinnovato e alcuni indirizzi sono cambiati.</p>
+      <div class="azioni">
+        <a class="link" href="/">Torna alla home</a>
+        <a class="link" href="/galleria/">Guarda la galleria</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { position: relative; min-height: 80vh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
+  .nf :global(.bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: grayscale(1) brightness(0.45); }
+  .txt { padding-block: 120px 80px; }
+  h1 { font-size: clamp(48px, 7vw, 110px); line-height: 0.94; letter-spacing: -0.03em; margin: 18px 0 24px; }
+  em { font-style: italic; }
+  p:not(.kicker) { color: rgba(236, 233, 226, 0.86); max-width: 460px; }
+  .azioni { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 32px; }
+</style>
