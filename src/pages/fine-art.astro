@@ -1,0 +1,87 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { fineart } from '../data/fineart';
+
+const grandi = await Promise.all(fineart.map((o) => getImage({ src: o.img, width: 2400, format: 'webp' })));
+const richiesta = (titolo: string) => '/contatti/?oggetto=' + encodeURIComponent('Stampa Fine Art – ' + titolo);
+---
+<Base title="Fine Art" description="Fine Art: le fotografie scelte da Andreja Restek per la stampa d'autore, su carta Hahnemühle in cotone e pigmenti di carbone." image={fineart[0].img}>
+  <section class="intro wrap">
+    <p class="kicker">Fine Art</p>
+    <h1 class="serif">Dallo scatto<br /><em>alla stampa.</em></h1>
+    <div class="cols">
+      <p>Ogni immagine di questa collezione è stata scelta da Andreja per catturare momenti rivelatori della condizione umana durante i conflitti. Storie che non possono essere ignorate.</p>
+      <p>Ogni fotografia può essere stampata e appesa alle tue pareti, con i materiali e il metodo di stampa che Andreja ha scelto personalmente per rendere onore a queste immagini.</p>
+    </div>
+  </section>
+
+  <div class="opere">
+    {fineart.map((o, i) => (
+      <article class:list={['opera wrap', { alt: i % 2 === 1 }]} data-opera>
+        <a href={grandi[i].src} data-lightbox data-caption={o.titolo} class="foto reveal">
+          <Image src={o.img} alt={`Fotografia di Andreja Restek, ${o.luogo}`} widths={[600, 1000, 1600]} sizes="(max-width: 900px) 92vw, 58vw" />
+        </a>
+        <div class="txt reveal">
+          <p class="kicker">{o.luogo}</p>
+          <h2 class="serif">{o.titolo}</h2>
+          <p>{o.testo}</p>
+          {o.tecnica && (
+            <dl>
+              <div><dt>Fotocamera</dt><dd>{o.tecnica.modello}</dd></div>
+              <div><dt>Focale</dt><dd>{o.tecnica.focale}</dd></div>
+              <div><dt>Esposizione</dt><dd>{o.tecnica.esposizione}</dd></div>
+            </dl>
+          )}
+          <a class="link" href={richiesta(o.titolo)}>Richiedi una stampa</a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <section class="materiali paper wrap">
+    <div class="head reveal">
+      <p class="kicker">I materiali scelti</p>
+      <h2 class="serif">Carta, cotone, carbone.</h2>
+    </div>
+    <ul class="reveal">
+      <li><h3>Carta Hahnemühle Fine Art</h3><p>Hahnemühle, dal 1584, è l’azienda di riferimento tra i produttori di carte artistiche. La linea Fine Art è il fiore all’occhiello della cartiera tedesca.</p></li>
+      <li><h3>Cotone bianco 308 g/m²</h3><p>Morbida al tatto, dona a ogni opera una struttura delicata e tridimensionale e una notevole profondità pittorica. Realizzata a mano e priva di acidi.</p></li>
+      <li><h3>Inchiostro a pigmenti di carbone</h3><p>Usa più inchiostro rispetto ad altri metodi e offre una maggiore riflessione della luce agli occhi di chi guarda.</p></li>
+    </ul>
+    <p class="note reveal">Per dimensioni, formati e disponibilità, <a class="link" href="/contatti/?oggetto=Stampe%20Fine%20Art">scrivi ad Andreja</a>.</p>
+  </section>
+
+  <Lightbox />
+</Base>
+
+<style>
+  .intro { padding-top: clamp(56px, 10vh, 120px); padding-bottom: clamp(56px, 10vh, 120px); }
+  h1 { font-size: clamp(48px, 7.6vw, 120px); line-height: 0.94; letter-spacing: -0.03em; margin: 18px 0 40px; }
+  em { font-style: italic; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; max-width: 1000px; color: var(--mute); }
+  .opera { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; padding-block: clamp(40px, 8vh, 96px); }
+  .opera.alt { grid-template-columns: 1fr 1.45fr; }
+  .opera.alt .foto { order: 2; }
+  .foto { display: block; cursor: zoom-in; overflow: hidden; background: var(--ink-2); }
+  .foto :global(img) { width: 100%; height: auto; transition: transform 1.4s var(--ease); }
+  .foto:hover :global(img) { transform: scale(1.025); }
+  .txt h2 { font-size: clamp(30px, 3.4vw, 50px); margin: 12px 0 18px; }
+  .txt > p:not(.kicker) { color: rgba(236, 233, 226, 0.82); max-width: 460px; }
+  dl { display: flex; gap: 28px; margin: 26px 0 30px; font-size: 13px; flex-wrap: wrap; }
+  dt { color: var(--mute); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+  dd { margin: 4px 0 0; }
+  .txt .link { margin-top: 8px; }
+  .materiali { padding-block: clamp(72px, 13vh, 150px); margin-top: clamp(40px, 8vh, 96px); }
+  .materiali h2 { font-size: clamp(34px, 4.4vw, 64px); margin: 16px 0 48px; }
+  .materiali ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; }
+  .materiali li { border-top: 1px solid rgba(14, 14, 14, 0.2); padding-top: 20px; }
+  .materiali h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin-bottom: 12px; }
+  .materiali li p { color: #4a4640; font-size: 15px; }
+  .note { margin-top: 56px; }
+  @media (max-width: 900px) {
+    .cols, .opera, .opera.alt, .materiali ul { grid-template-columns: 1fr; }
+    .opera.alt .foto { order: 0; }
+  }
+</style>
