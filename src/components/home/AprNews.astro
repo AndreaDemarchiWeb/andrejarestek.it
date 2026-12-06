@@ -1,0 +1,60 @@
+---
+// Gli ultimi titoli di APR News, letti durante la build (vedi src/data/aprnews.ts).
+// Se il giornale non risponde, resta l'invito a leggerlo.
+import { sito } from '../../data/sito';
+import { ultimiArticoli } from '../../data/aprnews';
+
+const articoli = await ultimiArticoli(3);
+const giorno = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Rome' });
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+<section class="apr wrap" data-apr aria-labelledby="apr-titolo">
+  <div class="intro reveal">
+    <p class="kicker">Dal giornale</p>
+    <h2 class="serif" id="apr-titolo">Cosa sta<br /><em>scrivendo ora.</em></h2>
+    <p class="sub">Analisi e inchieste su APR News, il quotidiano online che ha fondato e dirige.</p>
+  </div>
+  <div class="col">
+    {articoli.length > 0 && (
+      <ol data-apr-articoli>
+        {articoli.map((a, i) => (
+          <li class="reveal" style={`--i:${i}`}>
+            <a href={a.url} {...ext}>
+              <time class="num" datetime={a.data}>{giorno.format(new Date(`${a.data}T12:00:00Z`))}</time>
+              <span class="t serif">{a.titolo}</span>
+              <span class="arr up" aria-hidden="true">↗</span>
+              <span class="sr-only">(si apre su APR News)</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    )}
+    <a class="link tutti" href={sito.aprNewsUrl} {...ext}>Tutti gli articoli su APR News <span class="arr up" aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<style>
+  .apr { display: grid; grid-template-columns: 1fr 1.3fr; gap: 6vw; align-items: start; padding-block: clamp(64px, 12vh, 140px); }
+  .intro { position: sticky; top: 120px; }
+  .kicker { margin-bottom: 22px; }
+  h2 { font-size: clamp(34px, 4vw, 60px); line-height: 1; letter-spacing: -0.02em; }
+  em { font-style: italic; }
+  .sub { margin-top: 22px; color: var(--mute); max-width: 40ch; }
+
+  ol { border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+  li a { display: grid; grid-template-columns: 1fr auto; gap: 10px 24px; padding: 26px 0; border-top: 1px solid var(--line); }
+  time { grid-column: 1 / -1; text-transform: uppercase; }
+  .t { font-size: clamp(21px, 1.9vw, 28px); line-height: 1.18; letter-spacing: -0.005em; transition: color 0.4s var(--ease); }
+  li .arr { align-self: start; color: var(--mute); font-size: 18px; transition: transform 0.5s var(--ease), color 0.4s var(--ease); }
+  li a:hover .t, li a:focus-visible .t { color: var(--accent); }
+  li a:hover .arr, li a:focus-visible .arr { color: var(--accent); }
+  li a:hover time, li a:focus-visible time { color: var(--paper); }
+
+  @media (max-width: 860px) {
+    .apr { grid-template-columns: 1fr; gap: 40px; }
+    .intro { position: static; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .t, li .arr { transition: none; }
+  }
+</style>

@@ -3,7 +3,6 @@ export const sito = {
   nome: 'Andreja Restek',
   origin: 'https://andrejarestek.com',
   email: 'andrejarestek@yahoo.it',
-  // Da confermare con Andrea: indirizzo non presente nel vecchio sito.
   aprNewsUrl: 'https://aprnews.net/',
   adcfUrl: 'http://www.ambulanzadalcuoreforte.com/',
   tedxId: 'j14e2cqF4D0',
