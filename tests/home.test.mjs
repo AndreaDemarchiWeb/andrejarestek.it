@@ -88,3 +88,8 @@ test('"molte forme" publications tile uses the promotional photo of the book', (
   const tile = home().querySelectorAll('[data-forme] a').find((a) => a.getAttribute('href') === '/pubblicazioni/');
   assert.match(tile.querySelector('img').getAttribute('src'), /la-solitudine-della-verita-promo/);
 });
+
+test('TEDx: the dark vignette goes away once the video is playing', () => {
+  const css = readdirSync(join(DIST, '_astro')).filter((f) => f.endsWith('.css')).map((f) => read(`_astro/${f}`)).join('') + read('index.html');
+  assert.match(css, /\.player[^{}]*:has\(iframe\)[^{}]*::?after\{[^}]*display:none/);
+});
