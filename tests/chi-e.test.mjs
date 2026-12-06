@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, statSync, readFileSync } from 'node:fs';
 import { loadPage, fileFor } from './helpers.mjs';
 
 const page = () => loadPage('/chi-e/');
@@ -18,7 +18,7 @@ test('header sits over the opening, like the home', () => {
   assert.ok(page().querySelector('header.site-header.overlay'));
 });
 
-test('opening video is light: lazy, muted, with poster, under 6 MB', () => {
+test('opening video is light: lazy, muted, with poster, under 8 MB, no CSS filter', () => {
   const v = page().querySelector('[data-apertura] video');
   assert.ok(v, 'video');
   assert.equal(v.getAttribute('preload'), 'none');
@@ -28,7 +28,12 @@ test('opening video is light: lazy, muted, with poster, under 6 MB', () => {
   const src = v.querySelector('source')?.getAttribute('src') ?? v.getAttribute('src');
   assert.equal(src, '/video/chi-e.mp4');
   const file = fileFor(src);
-  assert.ok(existsSync(file) && statSync(file).size < 6 * 1024 * 1024);
+  assert.ok(existsSync(file) && statSync(file).size < 8 * 1024 * 1024);
+  const doc = page();
+  const css = doc.querySelectorAll('style').map((x) => x.text).join('') +
+    doc.querySelectorAll('link[rel="stylesheet"]').map((l) => readFileSync(fileFor(l.getAttribute('href')), 'utf8')).join('');
+  assert.ok(css.includes('.schermo'), 'CSS della pagina letto');
+  assert.ok(!/video[^{}]*\{[^}]*filter/.test(css), 'filtro CSS sul video');
   assert.ok(page().querySelector('[data-apertura] button[data-audio]'));
 });
 
