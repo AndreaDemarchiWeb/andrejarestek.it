@@ -4,24 +4,39 @@ import { loadPage } from './helpers.mjs';
 
 const page = () => loadPage('/pubblicazioni/');
 
-test('the new book comes first', () => {
-  const first = page().querySelector('[data-pubblicazione]');
-  assert.match(first.querySelector('h2').text, /La solitudine della verità/);
+test('the new book opens the page as its main heading, with a synopsis', () => {
+  const first = page().querySelector('main [data-pubblicazione]');
+  assert.match(first.querySelector('h1').text, /La solitudine della verità/);
+  assert.equal(page().querySelectorAll('main h1').length, 1);
+  assert.ok(first.querySelector('.sinossi').text.trim().length > 60);
 });
 
-test('out-of-print books are labelled and have no buy link', () => {
-  const items = page().querySelectorAll('[data-pubblicazione][data-fuori-catalogo]');
-  assert.ok(items.length >= 4);
-  for (const it of items) {
-    assert.match(it.text, /Fuori catalogo/);
-    assert.equal(it.querySelectorAll('a').filter((a) => /Acquista/.test(a.text)).length, 0);
-  }
+test('book details sit on one line, without a redundant author field', () => {
+  const first = page().querySelector('main [data-pubblicazione]');
+  assert.equal(first.querySelector('dl'), null);
+  assert.match(first.querySelector('.dettagli').text, /Youcanprint · 2024 · ISBN 9791222712352/);
 });
 
-test('the film is listed without an out-of-print label', () => {
-  const film = page().querySelectorAll('[data-pubblicazione]').find((el) => el.getAttribute('data-tipo') === 'film');
-  assert.ok(film);
-  assert.doesNotMatch(film.text, /Fuori catalogo/);
+test('earlier publications: said out of print once, no buy links, covers where we have them', () => {
+  const sez = page().querySelector('[data-altre]');
+  const items = sez.querySelectorAll('[data-pubblicazione]');
+  assert.equal(items.length, 5);
+  assert.equal((sez.text.match(/fuori catalogo/gi) ?? []).length, 1);
+  for (const it of items) assert.equal(it.querySelectorAll('a').filter((a) => /Acquista/.test(a.text)).length, 0);
+  const conFoto = items.filter((it) => it.querySelector('img')).map((it) => it.querySelector('h3').text);
+  assert.deepEqual(conFoto, ['Shamal – soffia su Torino', 'Vite sospese']);
+  assert.match(sez.text, /Edizioni Effedì · 2016/);
+});
+
+test('the film has its own section with year, award and trailer', () => {
+  const f = page().querySelector('[data-film]');
+  assert.ok(f);
+  assert.match(f.text, /2021/);
+  assert.match(f.text, /Miglior documentario/);
+  const t = f.querySelector('a[href^="https://cineuropa.org/"]');
+  assert.equal(t?.getAttribute('target'), '_blank');
+  assert.doesNotMatch(f.text, /Fuori catalogo/);
+  assert.equal(page().querySelector('[data-altre] [data-tipo="film"]'), null);
 });
 
 test('book structured data for the new book', () => {
