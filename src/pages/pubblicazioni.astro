@@ -83,12 +83,12 @@ const ld = {
 </Base>
 
 <style>
-  .intro { padding-top: clamp(56px, 10vh, 120px); padding-bottom: clamp(24px, 5vh, 56px); }
+  .intro { padding-top: clamp(56px, calc(10 * var(--vs)), 120px); padding-bottom: clamp(24px, calc(5 * var(--vs)), 56px); }
   h1 { font-size: clamp(48px, 7.6vw, 120px); line-height: 0.94; letter-spacing: -0.03em; margin-top: 18px; }
   em { font-style: italic; }
 
   /* Il nuovo libro */
-  .evidenza { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; padding-block: clamp(40px, 8vh, 96px) clamp(72px, 13vh, 150px); }
+  .evidenza { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; padding-block: clamp(40px, calc(8 * var(--vs)), 96px) clamp(72px, calc(13 * var(--vs)), 150px); }
   .cover { max-width: 540px; width: 100%; justify-self: center; }
   .txt h2 { font-size: clamp(40px, 5vw, 78px); line-height: 0.98; letter-spacing: -0.02em; margin: 18px 0 12px; }
   .sub { font-style: italic; font-size: clamp(19px, 1.7vw, 25px); color: var(--mute); }
@@ -104,12 +104,12 @@ const ld = {
   .compra:hover, .compra:focus-visible { background: #fff; transform: translateY(-2px); }
 
   /* Indice */
-  .indice { padding-block: clamp(72px, 13vh, 150px) clamp(80px, 14vh, 160px); border-top: 1px solid var(--line); }
-  .indice-head { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6vw; align-items: end; margin-bottom: clamp(40px, 7vh, 72px); }
+  .indice { padding-block: clamp(72px, calc(13 * var(--vs)), 150px) clamp(80px, calc(14 * var(--vs)), 160px); border-top: 1px solid var(--line); }
+  .indice-head { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6vw; align-items: end; margin-bottom: clamp(40px, calc(7 * var(--vs)), 72px); }
   .indice-head h2 { font-size: clamp(40px, 5vw, 76px); line-height: 1; letter-spacing: -0.02em; font-style: italic; }
   .indice-head p { color: var(--mute); max-width: 46ch; }
   ol { max-width: 1120px; }
-  li { display: grid; grid-template-columns: clamp(48px, 6vw, 96px) 1fr; align-items: baseline; padding: 22px 0; scroll-margin-top: 30vh; }
+  li { display: grid; grid-template-columns: clamp(48px, 6vw, 96px) 1fr; align-items: baseline; padding: 22px 0; scroll-margin-top: calc(30 * var(--vs)); }
   .rom { font-size: clamp(16px, 1.4vw, 20px); font-style: italic; color: var(--mute); transition: color 0.4s; }
   .riga { display: flex; align-items: baseline; gap: 16px; }
   h3 { font-weight: 300; font-size: clamp(22px, 2.6vw, 38px); line-height: 1.12; letter-spacing: -0.01em; transition: transform 0.6s var(--ease); }

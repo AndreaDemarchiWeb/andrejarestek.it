@@ -17,7 +17,7 @@ const gallerie = (await getCollection('gallerie')).sort((a, b) => a.data.ordine 
       <li class="reveal">
         <a href={`/galleria/${g.id}/`} data-luogo={g.id}>
           <div class="frame">
-            <Image src={g.data.copertina} alt="" widths={[360, 560, 800]} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" loading={i < 3 ? 'eager' : 'lazy'} />
+            <Image src={g.data.copertina} alt="" widths={[360, 560, 800]} sizes="(max-width: 1100px) 46vw, 31vw" loading={i < 3 ? 'eager' : 'lazy'} />
             <span class="segni" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </div>
           <div class="meta">
@@ -32,10 +32,10 @@ const gallerie = (await getCollection('gallerie')).sort((a, b) => a.data.ordine 
 </Base>
 
 <style>
-  .intro { padding-top: clamp(56px, 10vh, 120px); padding-bottom: clamp(40px, 7vh, 80px); max-width: 980px; }
+  .intro { padding-top: clamp(56px, calc(10 * var(--vs)), 120px); padding-bottom: clamp(40px, calc(7 * var(--vs)), 80px); max-width: 980px; }
   h1 { font-size: clamp(44px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.025em; margin: 18px 0 22px; }
   .lead { color: var(--mute); max-width: 520px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px) clamp(12px, 1.6vw, 22px); padding-bottom: 14vh; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px) clamp(12px, 1.6vw, 22px); padding-bottom: calc(14 * var(--vs)); }
   .frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--ink-2); }
   .frame :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease), filter 0.8s var(--ease); filter: grayscale(0.3) brightness(0.92); }
   a:hover .frame :global(img), a:focus-visible .frame :global(img) { transform: scale(1.045); filter: none; }
@@ -46,5 +46,12 @@ const gallerie = (await getCollection('gallerie')).sort((a, b) => a.data.ordine 
   h2 { font-size: clamp(24px, 2.2vw, 32px); width: fit-content; }
   .cnt { font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
   @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  /* Telefono: due luoghi per riga, nome sotto la foto e numero di foto sotto il nome. */
+  @media (max-width: 700px) {
+    .grid { gap: 22px 12px; }
+    .meta { grid-template-columns: 1fr; gap: 2px; padding-top: 10px; margin-top: 10px; }
+    .num { display: none; }
+    h2 { font-size: 20px; }
+    .cnt { font-size: 12px; }
+  }
 </style>
