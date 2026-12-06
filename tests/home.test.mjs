@@ -17,7 +17,7 @@ test('"molte forme" has the five facets with the right links', () => {
   const items = home().querySelectorAll('[data-forme] a');
   const hrefs = items.map((a) => a.getAttribute('href'));
   assert.equal(items.length, 5);
-  assert.equal(hrefs[0], 'https://www.aprnews.it/');
+  assert.equal(hrefs[0], 'https://aprnews.net/');
   assert.match(items[0].getAttribute('rel') ?? '', /noopener/);
   assert.deepEqual(hrefs.slice(1, 4), ['/galleria/', '/pubblicazioni/', '/chi-e/#mostre']);
   assert.equal(hrefs[4], 'http://www.ambulanzadalcuoreforte.com/');
