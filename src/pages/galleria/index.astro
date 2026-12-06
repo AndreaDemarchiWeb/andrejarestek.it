@@ -4,13 +4,12 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 
 const gallerie = (await getCollection('gallerie')).sort((a, b) => a.data.ordine - b.data.ordine);
-const totale = gallerie.reduce((n, g) => n + g.data.foto.length, 0);
 ---
 <Base title="Galleria" description="Le fotografie di Andreja Restek, divise per luogo: Siria, Ucraina, Iraq, Etiopia, Crimea e altri." image={gallerie[0].data.copertina}>
   <section class="intro wrap">
     <p class="kicker">Galleria</p>
     <h1 class="serif">Fotografie dal campo</h1>
-    <p class="lead">{gallerie.length} luoghi, {totale} fotografie. Una selezione degli scatti di Andreja, divisa per luogo.</p>
+    <p class="lead">Una selezione degli scatti di Andreja, divisa per luogo.</p>
   </section>
 
   <ul class="grid wrap">

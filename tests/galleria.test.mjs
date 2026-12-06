@@ -46,3 +46,9 @@ test('each place page links to the previous and next place', () => {
   const hrefs = doc.querySelectorAll('nav[aria-label="Altri luoghi"] a').map((a) => a.getAttribute('href'));
   assert.deepEqual(hrefs, ['/galleria/ucraina/', '/galleria/covid-19/']);
 });
+
+test('gallery intro does not present a closed count of places or photos', () => {
+  const lead = loadPage('/galleria/').querySelector('.lead').text;
+  assert.doesNotMatch(lead, /\d/);
+  assert.match(lead, /selezione/);
+});
