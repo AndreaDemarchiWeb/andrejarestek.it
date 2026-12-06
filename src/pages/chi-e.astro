@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { sito } from '../data/sito';
@@ -9,6 +9,10 @@ import { pubblicazioni } from '../data/pubblicazioni';
 import { testate } from '../data/testate';
 import campo from '../assets/home/foto-riparo.webp';
 import palco from '../assets/andreja/andreja-microfono.jpeg';
+import posterSrc from '../assets/chi-e/video-poster.jpg';
+import fotoExodos from '../assets/chi-e/premio-exodos.jpg';
+import fotoCivitas from '../assets/chi-e/premio-civitas.jpg';
+import fotoStampa from '../assets/chi-e/andreja-stampa.jpg';
 
 const ld = {
   '@context': 'https://schema.org',
@@ -22,6 +26,9 @@ const ld = {
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const pad = (n: number) => String(n).padStart(2, '0');
 
+// Il video dello studio: il poster è l'unica cosa che si scarica subito.
+const poster = await getImage({ src: posterSrc, width: 1400, format: 'webp' });
+
 // I fatti della biografia, in cifre. Tutti già presenti nei testi del sito.
 const cifre = [
   { valore: 20, suffisso: '+', etichetta: 'anni di giornalismo sul campo' },
@@ -30,6 +37,22 @@ const cifre = [
   { valore: 2013, etichetta: 'nasce la Onlus “L’ambulanza dal cuore forte”', anno: true },
 ];
 
+// Albo dei premi: una riga per ogni anno, in ordine; quelli senza anno in fondo.
+const albo = premi
+  .flatMap((p) => (p.anni?.length ? p.anni.map((anno) => ({ ...p, anno })) : [{ ...p, anno: undefined }]))
+  .sort((a, b) => (a.anno ?? '9999').localeCompare(b.anno ?? '9999'));
+const metà = Math.ceil(albo.length / 2) - 1;
+const colonne = [albo.slice(0, metà), albo.slice(metà)];
+
+const fotoPremi = [
+  { img: fotoExodos, titolo: 'Medaglia del Presidente della Repubblica', nota: 'per la mostra “Exodos”', alt: 'Andreja Restek mostra la medaglia del Presidente della Repubblica per la mostra Exodos', pos: '50% 40%' },
+  { img: fotoCivitas, titolo: 'Premio Civitas in Europa', nota: 'Terrorismo e Rifugiati', alt: 'Andreja Restek riceve il Premio Civitas in Europa', pos: '30% 40%' },
+];
+
+const mostreVisibili = mostre.filter((m) => m.inEvidenza);
+const mostreAltre = mostre.filter((m) => !m.inEvidenza);
+const libri = pubblicazioni.slice(0, 4);
+
 // Dove è stata: i luoghi della biografia e delle gallerie. Dove c'è una galleria, il nome la apre.
 const gallerie = new Map((await getCollection('gallerie')).map((g) => [g.id, g.data]));
 const luoghi = [
@@ -37,25 +60,48 @@ const luoghi = [
   ['Iran'], ['Russia', 'russia'], ['Turchia', 'turchia'], ['Balcani'], ['Etiopia', 'etiopia'],
   ['Sierra Leone', 'sierra-leone'], ['Mongolia', 'mongolia'], ['Cina', 'cina'],
 ].map(([nome, id]) => ({ nome, id, copertina: id ? gallerie.get(id)?.copertina : undefined }));
-
-const bioBreve = 'Andreja Restek è giornalista e fotoreporter di origine croata, con sede a Torino. Da oltre vent’anni documenta le zone di conflitto e le crisi umanitarie, dalla Siria all’Ucraina. È fondatrice e direttrice di APR News, quotidiano online su terrorismo, traffici illeciti e diritti umani, e presidente della Onlus “L’ambulanza dal cuore forte”. Il suo lavoro è stato premiato in Italia e all’estero ed esposto, tra gli altri, a Palazzo Madama a Torino e al Parlamento Europeo. È autrice del libro “La solitudine della verità”.';
 ---
-<Base title="Chi è" description="Andreja Restek, giornalista e fotoreporter di origine croata con sede a Torino: fondatrice di APR News, presidente della Onlus ADCF, premi e mostre in Italia e all'estero." image={campo}>
+<Base title="Chi è" description="Andreja Restek, giornalista e fotoreporter di origine croata con sede a Torino: fondatrice di APR News, presidente della Onlus ADCF, premi e mostre in Italia e all'estero." image={campo} overlayHeader>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
 
-  <section class="intro wrap" id="biografia">
-    <div class="head">
-      <p class="kicker">Chi è</p>
-      <h1 class="serif">Giornalista, fotoreporter, documentarista dei conflitti <em>internazionali.</em></h1>
+  <section class="apertura" data-apertura>
+    <div class="testo wrap">
+      <div>
+        <p class="kicker">Chi è</p>
+        <h1 class="serif">Giornalista, fotoreporter, documentarista dei conflitti <em>internazionali.</em></h1>
+        <p class="lead serif">Andreja Restek è una giornalista fotoreporter di origine croata con sede a Torino. Ha dedicato la sua carriera a documentare e portare alla luce storie spesso trascurate in tutto il mondo.</p>
+      </div>
+      <a class="giu" href="#biografia">↓ La sua storia</a>
     </div>
+    <div class="schermo">
+      <video muted loop playsinline preload="none" poster={poster.src} aria-label="Andreja Restek nel suo studio a Torino" data-video>
+        <source src="/video/chi-e.mp4" type="video/mp4" />
+      </video>
+      <span class="tag"><i aria-hidden="true">●</i> Lo studio, Torino</span>
+      <button type="button" class="audio" data-audio aria-pressed="false">Guarda con l’audio</button>
+    </div>
+  </section>
+
+  <section class="cifre" aria-label="In cifre" data-cifre>
+    <ul>
+      {cifre.map((c, i) => (
+        <li class="reveal" style={`--i:${i}`}>
+          <span class="num">{pad(i + 1)}</span>
+          <strong class="serif" data-conta={c.anno ? undefined : c.valore}>{c.anno ? c.valore : c.valore.toLocaleString('it-IT')}{c.suffisso && <span class="suf">{c.suffisso}</span>}</strong>
+          <span class="et">{c.etichetta}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="intro wrap" id="biografia">
     <figure class="ph">
       <div class="frame">
-        <Image src={campo} alt="Andreja Restek al lavoro sul campo, in Siria" widths={[600, 1000, 1400]} sizes="(max-width: 900px) 92vw, 46vw" loading="eager" fetchpriority="high" />
+        <Image src={campo} alt="Andreja Restek al lavoro sul campo, in Siria" widths={[600, 1000, 1400]} sizes="(max-width: 900px) 92vw, 46vw" />
       </div>
       <figcaption><span class="num">Fig. 01</span> Al lavoro sul campo, Siria.</figcaption>
     </figure>
     <div class="bio">
-      <p class="lead serif reveal">Andreja Restek è una giornalista fotoreporter di origine croata con sede a Torino. Ha dedicato la sua carriera a documentare e portare alla luce storie spesso trascurate in tutto il mondo.</p>
       <div class="blocco reveal">
         <h2 class="kicker"><span class="num">01</span> Giornalista e fotografa</h2>
         <p>È la fondatrice e direttrice di <a class="link" href={sito.aprNewsUrl} {...ext}>APR News</a>, quotidiano online che segue il fenomeno del terrorismo e dei gruppi terroristici globali, con inchieste indipendenti su traffici illeciti e diritti umani.</p>
@@ -68,25 +114,76 @@ const bioBreve = 'Andreja Restek è giornalista e fotoreporter di origine croata
       <div class="blocco reveal">
         <h2 class="kicker"><span class="num">03</span> L’impegno umanitario</h2>
         <p>È presidente e fondatrice della Onlus <a class="link" href={sito.adcfUrl} {...ext}>“L’ambulanza dal cuore forte” – ADCF</a>, costituita nel 2013 per portare aiuti umanitari e soccorso nelle zone colpite da calamità e guerre.</p>
-        <p>Ha ideato e organizzato la mostra “In Prima Linea, Donne fotoreporter in luoghi di guerra”, che ha attirato oltre 31.000 visitatori ed è stata recensita da 150 testate in tutto il mondo.</p>
+        <p>Ha ideato e organizzato la mostra “In Prima Linea, Donne fotoreporter in luoghi di guerra”, esposta a Palazzo Madama a Torino.</p>
       </div>
     </div>
   </section>
 
-  <section class="cifre wrap" aria-label="In cifre">
-    <ul>
-      {cifre.map((c, i) => (
-        <li class="reveal" style={`--i:${i}`}>
-          <span class="num">{pad(i + 1)}</span>
-          <strong class="serif" data-conta={c.anno ? undefined : c.valore}>{c.anno ? c.valore : c.valore.toLocaleString('it-IT')}{c.suffisso && <span class="suf">{c.suffisso}</span>}</strong>
-          <span class="et">{c.etichetta}</span>
-        </li>
+  <section class="premi wrap" id="premi" aria-labelledby="titolo-premi">
+    <div class="testa reveal">
+      <div>
+        <p class="kicker">Riconoscimenti</p>
+        <h2 class="serif" id="titolo-premi">Premi e <em>riconoscimenti.</em></h2>
+      </div>
+      <p>Per il giornalismo, la fotografia e l’impegno per i rifugiati.</p>
+    </div>
+    <div class="dittico">
+      {fotoPremi.map((f, i) => (
+        <figure class="reveal" style={`--i:${i}`}>
+          <div class="f"><Image src={f.img} alt={f.alt} widths={[600, 900, 1300]} sizes="(max-width: 900px) 92vw, 46vw" style={`object-position: ${f.pos}`} /></div>
+          <figcaption><b class="serif">{f.titolo}</b><span>{f.nota}</span></figcaption>
+        </figure>
       ))}
-    </ul>
+    </div>
+    <div class="albo-g">
+      {colonne.map((col) => (
+        <ul class="albo">
+          {col.map((p) => (
+            <li class="reveal">
+              <span class:list={['anno', 'serif', { vuoto: !p.anno }]}>{p.anno ?? '—'}</span>
+              <div><h3 class="serif">{p.titolo}</h3>{p.dettaglio && <small>{p.dettaglio}</small>}</div>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
   </section>
 
-  <section class="campo wrap" aria-labelledby="titolo-campo">
-    <p class="kicker reveal" id="titolo-campo">Sul campo</p>
+  <section class="opere wrap">
+    <div id="mostre" class="reveal">
+      <h2 class="kicker">Mostre <span class="num">{pad(mostre.length)}</span></h2>
+      <ul>
+        {mostreVisibili.map((m, i) => <li><span class="num">{pad(i + 1)}</span><span>{m.titolo}<small>{[m.luogo, m.anno, m.nota].filter(Boolean).join(' · ')}</small></span></li>)}
+      </ul>
+      <details>
+        <summary><span class="num">+</span> Mostra tutte le {mostre.length} mostre</summary>
+        <ul>
+          {mostreAltre.map((m, i) => <li><span class="num">{pad(mostreVisibili.length + i + 1)}</span><span>{m.titolo}<small>{[m.luogo, m.anno, m.nota].filter(Boolean).join(' · ')}</small></span></li>)}
+        </ul>
+      </details>
+    </div>
+    <div id="pubblicazioni" class="reveal">
+      <h2 class="kicker">Libri e film <span class="num">{pad(pubblicazioni.length)}</span></h2>
+      <ul>
+        {libri.map((p, i) => <li><span class="num">{pad(i + 1)}</span><span>{p.titolo}<small>{[p.tipo, p.anno].filter(Boolean).join(', ')}</small></span></li>)}
+      </ul>
+      <a class="tutte" href="/pubblicazioni/"><span class="num">→</span> <span class="link">Tutte le pubblicazioni</span></a>
+    </div>
+  </section>
+
+  <section class="campo wrap" aria-labelledby="titolo-campo" data-campo>
+    <div class="cuore">
+      <figure class="reveal">
+        <Image src={palco} alt="Andreja Restek durante un incontro pubblico" widths={[600, 1000, 1400]} sizes="(max-width: 900px) 92vw, 46vw" />
+      </figure>
+      <div class="reveal">
+        <p class="kicker" id="titolo-campo">Sul campo</p>
+        <blockquote class="serif">
+          <p><span class="hang" aria-hidden="true">“</span>Avere “un cuore forte”, in Siria, significa essere coraggiosi. Un combattente, un giorno, ha definito Andreja una donna dal cuore forte.</p>
+        </blockquote>
+      </div>
+    </div>
+    <p class="kicker dove reveal">Dove ha lavorato</p>
     <p class="luoghi serif reveal">
       {luoghi.map((l, i) => (
         <><span class="coppia">
@@ -105,62 +202,60 @@ const bioBreve = 'Andreja Restek è giornalista e fotoreporter di origine croata
     <p class="nota reveal">I nomi sottolineati aprono la galleria fotografica del luogo.</p>
   </section>
 
-  <section class="cuore wrap">
+  <section class="stampa wrap" aria-labelledby="titolo-stampa" data-stampa>
     <figure class="reveal">
-      <Image src={palco} alt="Andreja Restek durante un incontro pubblico" widths={[600, 1000, 1400]} sizes="(max-width: 900px) 92vw, 46vw" />
+      <Image src={fotoStampa} alt="Andreja Restek risponde ai giornalisti, davanti a una fila di microfoni" widths={[700, 1000, 1300]} sizes="(max-width: 900px) 92vw, 56vw" />
     </figure>
-    <blockquote class="serif reveal">
-      <p><span class="hang" aria-hidden="true">“</span>Avere “un cuore forte”, in Siria, significa essere coraggiosi. Un combattente, un giorno, ha definito Andreja una donna dal cuore forte.</p>
-    </blockquote>
-  </section>
-
-  <section class="presenta wrap" aria-labelledby="titolo-presenta">
-    <div class="presenta-head reveal">
-      <p class="kicker" id="titolo-presenta">Per chi la presenta</p>
-      <h2 class="serif">Una biografia breve, <em>pronta da leggere.</em></h2>
-      <p>Per locandine, comunicati e presentazioni sul palco.</p>
-    </div>
-    <div class="scheda reveal">
-      <p data-bio-breve>{bioBreve}</p>
-      <div class="azioni">
-        <button type="button" class="copia" data-copia><span data-copia-testo>Copia il testo</span></button>
-        <span class="parole num">{bioBreve.split(/\s+/).length} parole</span>
-        <span class="sr-only" aria-live="polite" data-copia-stato></span>
-      </div>
+    <div class="reveal">
+      <p class="kicker">Ha collaborato con</p>
+      <h2 class="serif" id="titolo-stampa">Le sue storie, <em>sulle testate di tutto il mondo.</em></h2>
+      <ul class="loghi">{testate.map((t) => <li><img src={t.logo} alt={t.nome} height="22" loading="lazy" /></li>)}</ul>
     </div>
   </section>
 
-  <section class="liste paper wrap">
-    <div id="premi" class="reveal">
-      <h2 class="kicker">Premi e riconoscimenti <span class="num">{pad(premi.length)}</span></h2>
-      <ul>{premi.map((p, i) => <li><span class="num">{pad(i + 1)}</span><span>{p.titolo}</span><small>{[p.dettaglio, p.anni].filter(Boolean).join(' · ')}</small></li>)}</ul>
-    </div>
-    <div id="mostre" class="reveal">
-      <h2 class="kicker">Mostre <span class="num">{pad(mostre.length)}</span></h2>
-      <ul>{mostre.map((m, i) => <li><span class="num">{pad(i + 1)}</span><span>{m.titolo}{m.nota && <em>{m.nota}</em>}</span><small>{[m.luogo, m.anno].filter(Boolean).join(', ')}</small></li>)}</ul>
-    </div>
-    <div id="pubblicazioni" class="reveal">
-      <h2 class="kicker">Libri e film <span class="num">{pad(pubblicazioni.length)}</span></h2>
-      <ul>{pubblicazioni.map((p, i) => <li><span class="num">{pad(i + 1)}</span><span>{p.titolo}</span><small>{p.tipo}</small></li>)}</ul>
-      <a class="link" href="/pubblicazioni/">Tutte le pubblicazioni <span class="arr" aria-hidden="true">→</span></a>
-    </div>
-    <div class="press reveal">
-      <h2 class="kicker">Ha collaborato con</h2>
-      <ul>{testate.map((t) => <li><img src={t.logo} alt={t.nome} height="22" loading="lazy" /></li>)}</ul>
-    </div>
+  <section class="contatto wrap" data-contatto>
+    <p class="kicker reveal">Contatti</p>
+    <h2 class="serif reveal">Collaborazioni, incontri, mostre, interviste.</h2>
+    <p class="reveal">Per qualsiasi proposta o richiesta, scrivi ad Andreja.</p>
+    <a class="link serif reveal" href="/contatti/">Scrivi un messaggio <span class="arr" aria-hidden="true">→</span></a>
   </section>
 </Base>
 
 <script>
   function initChiE() {
+    const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Video dello studio: parte da solo solo su schermi larghi, quando è visibile, e mai con "riduci movimento".
+    const video = document.querySelector<HTMLVideoElement>('[data-video]');
+    const audio = document.querySelector<HTMLButtonElement>('[data-audio]');
+    let ioVideo: IntersectionObserver | undefined;
+    if (video) {
+      const automatico = !fermo && matchMedia('(min-width: 900px)').matches && !(navigator as any).connection?.saveData;
+      if (automatico && 'IntersectionObserver' in window) {
+        ioVideo = new IntersectionObserver(([e]) => {
+          if (e.isIntersecting) video.play().catch(() => {});
+          else if (video.muted) video.pause();
+        }, { threshold: 0.25 });
+        ioVideo.observe(video);
+      }
+      audio?.addEventListener('click', () => {
+        const accendi = video.muted || video.paused;
+        video.muted = !accendi;
+        if (accendi) video.play().catch(() => {});
+        audio.setAttribute('aria-pressed', String(accendi));
+        audio.textContent = accendi ? 'Togli l’audio' : 'Guarda con l’audio';
+      });
+    }
+
     // Le cifre contano fino al valore quando entrano nello schermo (il valore vero è già nell'HTML).
     const cifre = [...document.querySelectorAll<HTMLElement>('[data-conta]')];
-    if (cifre.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let io: IntersectionObserver | undefined;
+    if (cifre.length && 'IntersectionObserver' in window && !fermo) {
       const fmt = new Intl.NumberFormat('it-IT');
-      const io = new IntersectionObserver((entries) => {
+      io = new IntersectionObserver((entries) => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
-          io.unobserve(e.target);
+          io!.unobserve(e.target);
           const el = e.target as HTMLElement;
           const fine = Number(el.dataset.conta);
           const nodo = el.firstChild;
@@ -175,66 +270,95 @@ const bioBreve = 'Andreja Restek è giornalista e fotoreporter di origine croata
           requestAnimationFrame(passo);
         }
       }, { threshold: 0.6 });
-      cifre.forEach((c) => io.observe(c));
-      document.addEventListener('astro:before-swap', () => io.disconnect(), { once: true });
+      cifre.forEach((c) => io!.observe(c));
     }
 
-    // Copia della biografia breve, con conferma visibile e letta dagli screen reader.
-    const btn = document.querySelector<HTMLButtonElement>('[data-copia]');
-    const testo = document.querySelector<HTMLElement>('[data-bio-breve]');
-    const etichetta = document.querySelector<HTMLElement>('[data-copia-testo]');
-    const stato = document.querySelector<HTMLElement>('[data-copia-stato]');
-    if (!btn || !testo || !etichetta) return;
-    let timer = 0;
-    btn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(testo.textContent?.trim() ?? '');
-        btn.classList.add('fatto');
-        etichetta.textContent = 'Copiato';
-        if (stato) stato.textContent = 'Biografia copiata negli appunti';
-      } catch {
-        // Appunti non disponibili: seleziona il testo, così basta Cmd/Ctrl+C.
-        const r = document.createRange();
-        r.selectNodeContents(testo);
-        getSelection()?.removeAllRanges();
-        getSelection()?.addRange(r);
-        etichetta.textContent = 'Testo selezionato';
-      }
-      clearTimeout(timer);
-      timer = window.setTimeout(() => { btn.classList.remove('fatto'); etichetta.textContent = 'Copia il testo'; if (stato) stato.textContent = ''; }, 2400);
-    });
+    document.addEventListener('astro:before-swap', () => { io?.disconnect(); ioVideo?.disconnect(); video?.pause(); }, { once: true });
   }
   document.addEventListener('astro:page-load', initChiE);
 </script>
 
 <style>
-  /* Apertura */
-  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw 6vw; padding-top: clamp(56px, 10vh, 120px); padding-bottom: clamp(64px, 12vh, 140px); }
-  .head { grid-column: 1 / -1; }
-  h1 { font-size: clamp(38px, 5.6vw, 88px); line-height: 1; letter-spacing: -0.025em; margin-top: 18px; max-width: 1100px; }
-  h1 em { font-style: italic; }
+  /* Apertura: testo a sinistra, video dello studio a destra */
+  .apertura { display: grid; grid-template-columns: 1.05fr 0.95fr; min-height: 100svh; }
+  .testo { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-top: clamp(120px, 18vh, 170px); padding-bottom: 44px; padding-right: clamp(24px, 4vw, 64px); }
+  h1 { font-size: clamp(40px, 4.6vw, 74px); line-height: 1.02; letter-spacing: -0.02em; margin: 18px 0 28px; }
+  h1 em, h2 em { font-style: italic; }
+  .apertura .lead { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.4; color: rgba(236, 233, 226, 0.88); max-width: 34em; }
+  .giu { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+  .giu:hover { color: var(--paper); }
+  .schermo { position: relative; overflow: hidden; background: var(--ink-2); }
+  .schermo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06) brightness(0.88); }
+  .schermo::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 160px; z-index: 1; background: linear-gradient(rgba(14, 14, 14, 0.8), rgba(14, 14, 14, 0)); pointer-events: none; }
+  .tag { position: absolute; left: 20px; bottom: 20px; z-index: 2; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; background: rgba(14, 14, 14, 0.8); padding: 8px 11px; }
+  .tag i { color: var(--accent); font-style: normal; }
+  .audio {
+    position: absolute; right: 20px; bottom: 20px; z-index: 2; font-size: 13px; padding: 10px 16px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(236, 233, 226, 0.4); background: rgba(14, 14, 14, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: background 0.3s, color 0.3s;
+  }
+  .audio:hover, .audio[aria-pressed='true'] { background: var(--paper); color: var(--ink); }
+
+  /* In cifre: quattro fotogrammi numerati */
+  .cifre ul { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .cifre li { display: grid; align-content: space-between; gap: 24px; padding: 28px clamp(16px, 2.2vw, 32px) 32px; min-height: 220px; }
+  .cifre li:first-child { padding-left: var(--gutter, clamp(20px, 5vw, 72px)); }
+  .cifre li + li { border-left: 1px solid var(--line); }
+  .cifre strong { font-weight: 300; font-size: clamp(44px, 4.8vw, 80px); line-height: 0.9; letter-spacing: -0.03em; font-variant-numeric: tabular-nums lining-nums; }
+  .suf { color: var(--accent); }
+  .et { font-size: 14px; line-height: 1.45; color: var(--mute); max-width: 24ch; }
+
+  /* Biografia: foto ferma, testo che scorre */
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; padding-block: clamp(80px, 14vh, 150px); }
   .ph { position: sticky; top: 96px; align-self: start; }
   .frame { overflow: hidden; background: var(--ink-2); }
   .frame :global(img) { width: 100%; height: auto; }
   figcaption { display: flex; gap: 14px; align-items: baseline; margin-top: 14px; font-size: 13px; color: var(--mute); }
   .bio { display: grid; gap: 48px; align-content: start; }
-  .lead { font-size: clamp(22px, 2vw, 29px); line-height: 1.32; letter-spacing: -0.005em; }
   .blocco { border-top: 1px solid var(--line); padding-top: 22px; }
   .blocco h2 { display: flex; gap: 14px; align-items: baseline; margin-bottom: 16px; }
   .blocco h2 .num { color: var(--accent); }
-  .bio p:not(.lead) { color: rgba(236, 233, 226, 0.84); margin-bottom: 16px; max-width: 60ch; }
+  .bio p { color: rgba(236, 233, 226, 0.84); margin-bottom: 16px; max-width: 60ch; }
 
-  /* In cifre: quattro fotogrammi numerati */
-  .cifre { padding-bottom: clamp(72px, 13vh, 150px); }
-  .cifre ul { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .cifre li { display: grid; align-content: space-between; gap: 28px; padding: 24px clamp(16px, 2vw, 28px) 30px; min-height: 260px; }
-  .cifre li + li { border-left: 1px solid var(--line); }
-  .cifre strong { font-weight: 300; font-size: clamp(48px, 5.4vw, 88px); line-height: 0.9; letter-spacing: -0.03em; font-variant-numeric: tabular-nums lining-nums; }
-  .suf { color: var(--accent); }
-  .et { font-size: 14px; line-height: 1.45; color: var(--mute); max-width: 24ch; }
+  /* Riconoscimenti: due foto, poi l'albo per anno */
+  .premi { border-top: 1px solid var(--line); padding-block: clamp(80px, 13vh, 140px) clamp(48px, 8vh, 80px); }
+  .testa { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 40px; }
+  .testa h2 { font-size: clamp(36px, 4vw, 62px); line-height: 1.04; margin-top: 14px; }
+  .testa > p { color: var(--mute); max-width: 32ch; }
+  .dittico { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .dittico .f { aspect-ratio: 4 / 3; overflow: hidden; background: var(--ink-2); }
+  .dittico .f :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.85) contrast(1.05); transition: filter 0.6s, transform 1.2s var(--ease); }
+  .dittico figure:hover .f :global(img) { filter: grayscale(0); transform: scale(1.03); }
+  .dittico figcaption { justify-content: space-between; gap: 16px; }
+  .dittico figcaption b { color: var(--paper); font-weight: 400; font-size: 19px; }
+  .albo-g { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 4vw, 64px); margin-top: 56px; }
+  .albo li { display: grid; grid-template-columns: 90px 1fr; gap: 18px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--line); }
+  .albo li:last-child { border-bottom: 1px solid var(--line); }
+  .anno { font-size: 22px; color: var(--accent); }
+  .anno.vuoto { color: rgba(236, 233, 226, 0.28); }
+  .albo h3 { font-weight: 400; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.18; }
+  .albo small { display: block; color: var(--mute); font-size: 13px; margin-top: 6px; }
 
-  /* Sul campo: i luoghi come una riga di testo continua */
-  .campo { padding-bottom: clamp(80px, 14vh, 160px); overflow-x: clip; }
+  /* Mostre e libri: elenchi leggeri */
+  .opere { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(32px, 4vw, 64px); align-items: start; border-top: 1px solid var(--line); padding-block: clamp(64px, 11vh, 110px) clamp(96px, 16vh, 170px); }
+  .opere h2 { display: flex; justify-content: space-between; margin-bottom: 14px; }
+  .opere li, .opere summary, .tutte { display: grid; grid-template-columns: 2.6em 1fr; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.4; color: rgba(236, 233, 226, 0.88); }
+  .opere small { display: block; color: var(--mute); font-size: 12.5px; margin-top: 3px; }
+  .opere .num { color: var(--accent); }
+  .opere details[open] summary { display: none; }
+  .opere summary { cursor: pointer; list-style: none; color: var(--mute); }
+  .opere summary::-webkit-details-marker { display: none; }
+  .opere summary:hover { color: var(--paper); }
+  .tutte { color: var(--mute); }
+
+  /* Sul campo: il cuore forte, poi i luoghi */
+  .campo { overflow-x: clip; padding-bottom: clamp(96px, 16vh, 170px); }
+  .cuore { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6vw; align-items: center; padding-bottom: clamp(64px, 11vh, 110px); }
+  .cuore :global(img) { width: 100%; height: auto; filter: grayscale(1); }
+  .cuore .kicker { margin-bottom: 22px; }
+  blockquote { margin: 0; font-style: italic; font-size: clamp(26px, 2.8vw, 44px); line-height: 1.18; }
+  .hang { display: inline-block; width: 0; margin-left: -0.42em; padding-right: 0.42em; color: var(--accent); }
+  .dove { border-top: 1px solid var(--line); padding-top: 22px; }
   .coppia { white-space: nowrap; }
   .luoghi { margin-top: 24px; font-size: clamp(30px, 4.4vw, 68px); line-height: 1.16; letter-spacing: -0.02em; max-width: 1240px; }
   .luogo { position: relative; display: inline-block; white-space: nowrap; }
@@ -254,62 +378,43 @@ const bioBreve = 'Andreja Restek è giornalista e fotoreporter di origine croata
   }
   .nota { margin-top: 22px; font-size: 13px; color: var(--mute); }
 
-  /* Cuore forte */
-  .cuore { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6vw; align-items: center; padding-bottom: clamp(80px, 14vh, 160px); }
-  .cuore :global(img) { width: 100%; height: auto; filter: grayscale(1); }
-  blockquote { margin: 0; font-style: italic; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.16; }
-  .hang { display: inline-block; width: 0; margin-left: -0.42em; padding-right: 0.42em; color: var(--accent); }
+  /* Ha collaborato con: la foto dei microfoni a striscia */
+  .stampa { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(32px, 4vw, 64px); align-items: center; border-top: 1px solid var(--line); padding-block: clamp(80px, 13vh, 130px); }
+  .stampa figure { aspect-ratio: 21 / 9; overflow: hidden; background: var(--ink-2); }
+  .stampa figure :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; filter: grayscale(1) contrast(1.05); }
+  .stampa h2 { font-size: clamp(28px, 2.8vw, 42px); line-height: 1.08; margin: 14px 0 26px; }
+  /* I loghi sono colorati o neri: su carta chiara si leggono tutti, come in home. */
+  .loghi { display: flex; flex-wrap: wrap; gap: 18px clamp(20px, 2.4vw, 32px); align-items: center; background: var(--paper); padding: 22px 26px; }
+  .loghi img { height: 20px; width: auto; filter: grayscale(1); opacity: 0.72; transition: opacity 0.3s; }
+  .loghi img:hover { opacity: 1; }
 
-  /* Per chi la presenta */
-  .presenta { display: grid; grid-template-columns: 1fr 1.25fr; gap: 6vw; padding-bottom: clamp(80px, 14vh, 160px); align-items: start; }
-  .presenta h2 { font-size: clamp(32px, 3.6vw, 54px); line-height: 1.02; margin: 16px 0 18px; }
-  .presenta h2 em { font-style: italic; }
-  .presenta-head > p:last-child { color: var(--mute); max-width: 34ch; }
-  .scheda { position: relative; padding: clamp(24px, 3vw, 40px); background: var(--ink-2); border: 1px solid var(--line); }
-  .scheda::before { content: ''; position: absolute; left: -1px; top: -1px; width: 48px; height: 2px; background: var(--accent); }
-  .scheda p { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.7; color: rgba(236, 233, 226, 0.9); }
-  .azioni { display: flex; align-items: center; gap: 20px; margin-top: 28px; flex-wrap: wrap; }
-  .copia {
-    display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; border-radius: 999px; border: 1px solid rgba(236, 233, 226, 0.35);
-    background: transparent; cursor: pointer; font-size: 14px; transition: background 0.4s var(--ease), color 0.4s, border-color 0.4s;
-  }
-  .copia::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--paper); transition: background 0.3s, transform 0.4s var(--ease); }
-  .copia:hover { background: var(--paper); color: var(--ink); }
-  .copia:hover::before { background: var(--ink); }
-  .copia.fatto { border-color: var(--accent); }
-  .copia.fatto::before { background: var(--accent); transform: scale(1.4); }
-
-  /* Elenchi su carta */
-  .liste { display: grid; grid-template-columns: 1fr 1fr; gap: 72px 6vw; padding-block: clamp(72px, 13vh, 150px); }
-  .liste h2 { display: flex; justify-content: space-between; margin-bottom: 22px; }
-  .liste .num { color: #8a857c; }
-  .liste li { display: grid; grid-template-columns: 2.4em 1fr auto; gap: 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid rgba(14, 14, 14, 0.16); line-height: 1.4; transition: background 0.3s; }
-  .liste li:hover .num { color: var(--accent); }
-  .liste small { color: #6a665f; font-size: 13px; text-align: right; max-width: 240px; }
-  .liste em { display: block; font-style: normal; font-size: 13px; color: #6a665f; margin-top: 2px; }
-  #mostre { grid-row: span 2; }
-  #pubblicazioni .link { margin-top: 20px; }
-  .press { grid-column: 1 / -1; }
-  .press ul { display: flex; gap: clamp(20px, 3.2vw, 48px); flex-wrap: wrap; align-items: center; }
-  .press li { display: block; border: 0; padding: 0; }
-  .press img { height: 22px; width: auto; filter: grayscale(1); opacity: 0.65; transition: opacity 0.3s; }
-  .press img:hover { opacity: 1; }
+  /* Contatti, come in home */
+  .contatto { text-align: center; border-top: 1px solid var(--line); padding-block: clamp(96px, 18vh, 200px) clamp(80px, 14vh, 160px); }
+  .contatto h2 { font-size: clamp(34px, 4.4vw, 66px); line-height: 1.05; max-width: 940px; margin: 18px auto; }
+  .contatto p:not(.kicker) { color: var(--mute); margin-bottom: 36px; }
+  .contatto .link { font-size: clamp(22px, 2.4vw, 32px); }
 
   @media (max-width: 1000px) {
     .cifre ul { grid-template-columns: 1fr 1fr; }
-    .cifre li:nth-child(3) { border-left: 0; }
+    .cifre li:nth-child(3) { border-left: 0; padding-left: var(--gutter, clamp(20px, 5vw, 72px)); }
     .cifre li:nth-child(n + 3) { border-top: 1px solid var(--line); }
-    .cifre li { min-height: 200px; }
+    .cifre li { min-height: 190px; }
   }
   @media (max-width: 900px) {
-    .intro, .cuore, .liste, .presenta { grid-template-columns: 1fr; }
+    .apertura { grid-template-columns: 1fr; min-height: 0; }
+    .testo { padding-right: var(--gutter, 20px); padding-top: 120px; }
+    .giu { display: none; }
+    .schermo { aspect-ratio: 4 / 3; }
+    .intro, .cuore, .opere, .stampa, .albo-g, .dittico { grid-template-columns: 1fr; }
     .ph { position: static; }
-    #mostre { grid-row: auto; }
-    .liste small { grid-column: 2; text-align: left; }
-    .liste li { grid-template-columns: 2.4em 1fr; gap: 4px 16px; }
+    .testa { flex-direction: column; align-items: start; }
+    .albo-g { margin-top: 40px; }
+    .albo:last-child li:first-child { border-top: 1px solid var(--line); }
+    .albo:first-child li:last-child { border-bottom: 0; }
   }
   @media (max-width: 520px) {
-    .cifre li { min-height: 170px; padding-inline: 14px; }
+    .cifre li { min-height: 160px; padding-inline: 14px; }
+    .albo li { grid-template-columns: 64px 1fr; }
     .et { font-size: 13px; }
   }
 </style>

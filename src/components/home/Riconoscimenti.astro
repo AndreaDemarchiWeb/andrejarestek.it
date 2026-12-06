@@ -11,7 +11,7 @@ const mostreHome = mostre.filter((m) => m.inEvidenza);
     <p class="kicker">Riconoscimenti</p>
     <ul data-premi>
       {premiHome.map((p, i) => (
-        <li><span class:list={[{ big: i === 0 }]}>{p.titolo}</span><small>{p.anni ?? p.dettaglio}</small></li>
+        <li><span class:list={[{ big: i === 0 }]}>{p.titolo}</span><small>{p.anni?.join(" · ") ?? p.dettaglio}</small></li>
       ))}
     </ul>
   </div>
