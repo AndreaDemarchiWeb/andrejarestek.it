@@ -4,7 +4,7 @@ export const sito = {
   origin: 'https://andrejarestek.com',
   email: 'andrejarestek@yahoo.it',
   aprNewsUrl: 'https://aprnews.net/',
-  adcfUrl: 'http://www.ambulanzadalcuoreforte.com/',
+  adcfUrl: 'https://ambulanzadalcuoreforte.wordpress.com/',
   tedxId: 'j14e2cqF4D0',
   social: {
     facebook: 'https://www.facebook.com/andreja.restek/',

@@ -22,7 +22,7 @@ test('"molte forme" has the five facets with the right links', () => {
   assert.equal(hrefs[0], 'https://aprnews.net/');
   assert.match(items[0].getAttribute('rel') ?? '', /noopener/);
   assert.deepEqual(hrefs.slice(1, 4), ['/galleria/', '/pubblicazioni/', '/chi-e/#mostre']);
-  assert.equal(hrefs[4], 'http://www.ambulanzadalcuoreforte.com/');
+  assert.equal(hrefs[4], 'https://ambulanzadalcuoreforte.wordpress.com/');
 });
 
 test('TEDx video is not embedded until play is pressed', () => {

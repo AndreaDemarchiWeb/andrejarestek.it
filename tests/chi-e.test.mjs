@@ -77,7 +77,7 @@ test('ends with a discreet contact link', () => {
 test('links to APR News and ADCF', () => {
   const hrefs = page().querySelectorAll('main a').map((a) => a.getAttribute('href'));
   assert.ok(hrefs.includes('https://aprnews.net/'));
-  assert.ok(hrefs.includes('http://www.ambulanzadalcuoreforte.com/'));
+  assert.ok(hrefs.includes('https://ambulanzadalcuoreforte.wordpress.com/'));
 });
 
 test('Person structured data', () => {
