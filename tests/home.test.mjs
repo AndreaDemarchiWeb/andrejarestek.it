@@ -62,3 +62,11 @@ test('TEDx poster is self-hosted: no request to YouTube before play', () => {
   const srcs = doc.querySelectorAll('img').flatMap((i) => [i.getAttribute('src'), i.getAttribute('srcset')]).filter(Boolean);
   assert.deepEqual(srcs.filter((s) => /ytimg|youtube/.test(s)), []);
 });
+
+test('home sections follow the new order: book right after "molte forme"', () => {
+  const html = home().querySelector('main').toString();
+  const marks = ['data-hero', 'data-forme', 'data-libro', 'data-apr', 'data-talk', 'data-citazione', 'data-riconoscimenti', 'data-contatto'];
+  const pos = marks.map((m) => html.indexOf(m));
+  assert.ok(pos.every((p) => p >= 0), `markers missing: ${marks.filter((_, i) => pos[i] < 0)}`);
+  assert.deepEqual([...pos].sort((a, b) => a - b), pos);
+});
