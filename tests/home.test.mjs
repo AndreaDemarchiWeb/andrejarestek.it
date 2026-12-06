@@ -44,6 +44,7 @@ test('new book block links to the publications page', () => {
   const libro = home().querySelector('[data-libro]');
   assert.match(libro.text, /La solitudine della verità/);
   assert.ok(libro.querySelector('a[href="/pubblicazioni/"]'));
+  assert.ok(libro.querySelector('a[href^="https://www.amazon.it/"]'));
 });
 
 test('new book block uses the promotional photo of the book', () => {

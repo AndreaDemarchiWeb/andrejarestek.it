@@ -34,3 +34,24 @@ test('book structured data for the new book', () => {
 test('presentations link to a prefilled contact', () => {
   assert.ok(page().querySelector('a[href="/contatti/?oggetto=Presentazione%20del%20libro"]'));
 });
+
+test('the new book links to Amazon in a new tab', () => {
+  const buy = page().querySelector('[data-pubblicazione] a[href^="https://www.amazon.it/"]');
+  assert.ok(buy);
+  assert.match(buy.text, /Acquista su Amazon/);
+  assert.equal(buy.getAttribute('target'), '_blank');
+  assert.match(buy.getAttribute('rel'), /noopener/);
+});
+
+test('no price is shown for the new book', () => {
+  assert.doesNotMatch(page().querySelector('[data-pubblicazione]').text, /€/);
+});
+
+test('book structured data carries ISBN, year and the Amazon offer', () => {
+  const ld = page().querySelectorAll('script[type="application/ld+json"]').map((s) => JSON.parse(s.text));
+  const book = ld.find((d) => d['@type'] === 'Book');
+  assert.equal(book?.isbn, '9791222712352');
+  assert.equal(book?.datePublished, '2024');
+  assert.equal(book?.publisher, 'Youcanprint');
+  assert.match(book?.offers?.url ?? '', /^https:\/\/www\.amazon\.it\//);
+});

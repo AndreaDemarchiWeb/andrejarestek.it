@@ -14,7 +14,7 @@ import promo from '../../assets/libri/la-solitudine-della-verita-promo.webp';
     {libro.sottotitolo && <p class="sub serif">{libro.sottotitolo}</p>}
     {libro.sinossi && <p class="sinossi">{libro.sinossi}</p>}
     <div class="azioni">
-      {libro.acquistaUrl && <a class="link" href={libro.acquistaUrl} target="_blank" rel="noopener noreferrer">Acquista{libro.prezzo && ` · ${libro.prezzo}`}</a>}
+      {libro.acquistaUrl && <a class="link" href={libro.acquistaUrl} target="_blank" rel="noopener noreferrer">Acquista su Amazon <span class="arr up" aria-hidden="true">↗</span></a>}
       <a class="link" href="/pubblicazioni/">Tutte le pubblicazioni</a>
     </div>
   </div>
