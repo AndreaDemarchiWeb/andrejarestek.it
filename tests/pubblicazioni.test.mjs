@@ -24,7 +24,7 @@ test('earlier publications: said out of print once, no buy links, covers where w
   assert.equal((sez.text.match(/fuori catalogo/gi) ?? []).length, 1);
   for (const it of items) assert.equal(it.querySelectorAll('a').filter((a) => /Acquista/.test(a.text)).length, 0);
   const conFoto = items.filter((it) => it.querySelector('img')).map((it) => it.querySelector('h3').text);
-  assert.deepEqual(conFoto, ['Shamal – soffia su Torino', 'Vite sospese']);
+  assert.deepEqual(conFoto, ['Siria, dove Dio ha finito le lacrime', 'In Prima Linea – Donne fotoreporter in luoghi di guerra', 'Shamal – soffia su Torino', 'Vite sospese']);
   assert.match(sez.text, /Edizioni Effedì · 2016/);
 });
 

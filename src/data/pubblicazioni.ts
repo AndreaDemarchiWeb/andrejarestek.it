@@ -2,6 +2,8 @@ import type { ImageMetadata } from 'astro';
 import solitudine from '../assets/libri/la-solitudine-della-verita-promo.webp';
 import shamal from '../assets/libri/shamal.jpg';
 import viteSospese from '../assets/libri/vite-sospese.jpg';
+import siria from '../assets/libri/siria.jpg';
+import inPrimaLinea from '../assets/libri/in-prima-linea.jpg';
 import fotoFilm from '../assets/libri/film-in-prima-linea.jpg';
 
 export interface Pubblicazione {
@@ -46,10 +48,10 @@ export const pubblicazioni: Pubblicazione[] = [
     acquistaUrl: 'https://www.amazon.it/dp/B0CV71Z2TT',
     inCatalogo: true,
   },
-  // Editore e anno da Unilibro (ISBN 9788898913602).
-  { titolo: 'Siria, dove Dio ha finito le lacrime', tipo: 'libro fotografico', editore: 'Edizioni Effedì', anno: '2016', inCatalogo: false },
-  // Mostra a Palazzo Madama, ottobre 2016 – gennaio 2017.
-  { titolo: 'In Prima Linea – Donne fotoreporter di guerra', tipo: 'catalogo', nota: 'Mostra a Palazzo Madama', anno: '2016', inCatalogo: false },
+  // Copertine dal sito dell'editore (edizionieffedi.it), ritagliate. ISBN 9788898913602.
+  { titolo: 'Siria, dove Dio ha finito le lacrime', tipo: 'libro fotografico', copertina: siria, editore: 'Edizioni Effedì', anno: '2016', inCatalogo: false },
+  // Catalogo della mostra a Palazzo Madama (ottobre 2016 – gennaio 2017). ISBN 9788898913824, 96 pagine.
+  { titolo: 'In Prima Linea – Donne fotoreporter in luoghi di guerra', tipo: 'catalogo', copertina: inPrimaLinea, nota: 'Mostra a Palazzo Madama', editore: 'Edizioni Effedì', anno: '2016', inCatalogo: false },
   // Dal catalogo PDF: Polo del ’900, Torino, 3–18 ottobre 2018.
   { titolo: 'Shamal – soffia su Torino', tipo: 'catalogo', copertina: shamal, nota: 'Mostra al Polo del ’900, Torino', anno: '2018', inCatalogo: false },
   { titolo: 'Costruiamo la speranza', tipo: 'volume collettivo', nota: 'Associazione Piccolo Fiore', inCatalogo: false },
