@@ -21,7 +21,7 @@ import promo from '../../assets/libri/la-solitudine-della-verita-promo.webp';
 </section>
 
 <style>
-  .libro { display: grid; grid-template-columns: 1.7fr 1fr; gap: 6vw; align-items: center; padding-block: clamp(72px, calc(14 * var(--vs)), 160px); }
+  .libro { display: grid; grid-template-columns: 1.7fr 1fr; gap: 6vw; align-items: center; padding-block: clamp(calc(72px * var(--vm)), calc(14 * var(--vs)), 160px); }
   .cover { width: 100%; }
   .cover :global(img) { display: block; width: 100%; height: auto; }
   h2 { font-size: clamp(36px, 4.4vw, 66px); line-height: 1; margin: 18px 0 8px; }
@@ -29,4 +29,5 @@ import promo from '../../assets/libri/la-solitudine-della-verita-promo.webp';
   .sinossi { margin-top: 22px; color: rgba(236, 233, 226, 0.82); max-width: 480px; }
   .azioni { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 34px; }
   @media (max-width: 800px) { .libro { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .libro { gap: 28px; } h2 { font-size: 30px; } .sub { font-size: 17px; } }
 </style>

@@ -39,8 +39,8 @@ const forme = [
 </section>
 
 <style>
-  .forme { padding-top: clamp(80px, calc(16 * var(--vs)), 180px); padding-bottom: clamp(48px, calc(8 * var(--vs)), 96px); }
-  .intro { display: grid; grid-template-columns: 1fr 1.3fr; gap: 6vw; align-items: end; margin-bottom: clamp(40px, calc(8 * var(--vs)), 88px); }
+  .forme { padding-top: clamp(calc(80px * var(--vm)), calc(16 * var(--vs)), 180px); padding-bottom: clamp(calc(48px * var(--vm)), calc(8 * var(--vs)), 96px); }
+  .intro { display: grid; grid-template-columns: 1fr 1.3fr; gap: 6vw; align-items: end; margin-bottom: clamp(calc(40px * var(--vm)), calc(8 * var(--vs)), 88px); }
   h2 { font-size: clamp(38px, 5vw, 76px); line-height: 1; letter-spacing: -0.02em; }
   em { font-style: italic; }
   .intro p { color: var(--mute); max-width: 560px; }
@@ -72,7 +72,9 @@ const forme = [
     ul:has(a:hover, a:focus-visible) li:not(:has(a:hover, a:focus-visible)) :global(img) { filter: grayscale(1) brightness(0.55); }
   }
   @media (max-width: 700px) {
-    .intro { grid-template-columns: 1fr; gap: 18px; }
+    .intro { grid-template-columns: 1fr; gap: 14px; }
+    h2 { font-size: 32px; }
+    .intro p { font-size: 15px; }
   }
   /* Telefono: cinque righe compatte (miniatura + testo) invece di cinque foto a tutto schermo. */
   @media (max-width: 560px) {

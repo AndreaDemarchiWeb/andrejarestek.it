@@ -281,7 +281,7 @@ const luoghi = [
 <style>
   /* Apertura: testo a sinistra, video dello studio a destra */
   .apertura { display: grid; grid-template-columns: 1.05fr 0.95fr; min-height: 100svh; }
-  .testo { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-top: clamp(120px, calc(18 * var(--vs)), 170px); padding-bottom: 44px; padding-right: clamp(24px, 4vw, 64px); }
+  .testo { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-top: clamp(calc(120px * var(--vm)), calc(18 * var(--vs)), 170px); padding-bottom: 44px; padding-right: clamp(24px, 4vw, 64px); }
   h1 { font-size: clamp(40px, 4.6vw, 74px); line-height: 1.02; letter-spacing: -0.02em; margin: 18px 0 28px; }
   h1 em, h2 em { font-style: italic; }
   .apertura .lead { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.4; color: rgba(236, 233, 226, 0.88); max-width: 34em; }
@@ -310,7 +310,7 @@ const luoghi = [
   .et { font-size: 14px; line-height: 1.45; color: var(--mute); max-width: 24ch; }
 
   /* Biografia: foto ferma, testo che scorre */
-  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; padding-block: clamp(80px, calc(14 * var(--vs)), 150px); }
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; padding-block: clamp(calc(80px * var(--vm)), calc(14 * var(--vs)), 150px); }
   .ph { position: sticky; top: 96px; align-self: start; }
   .frame { overflow: hidden; background: var(--ink-2); }
   .frame :global(img) { width: 100%; height: auto; }
@@ -322,7 +322,7 @@ const luoghi = [
   .bio p { color: rgba(236, 233, 226, 0.84); margin-bottom: 16px; max-width: 60ch; }
 
   /* Riconoscimenti: due foto, poi l'albo per anno */
-  .premi { border-top: 1px solid var(--line); padding-block: clamp(80px, calc(13 * var(--vs)), 140px) clamp(48px, calc(8 * var(--vs)), 80px); }
+  .premi { border-top: 1px solid var(--line); padding-block: clamp(calc(80px * var(--vm)), calc(13 * var(--vs)), 140px) clamp(calc(48px * var(--vm)), calc(8 * var(--vs)), 80px); }
   .testa { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 40px; }
   .testa h2 { font-size: clamp(36px, 4vw, 62px); line-height: 1.04; margin-top: 14px; }
   .testa > p { color: var(--mute); max-width: 32ch; }
@@ -341,7 +341,7 @@ const luoghi = [
   .albo small { display: block; color: var(--mute); font-size: 13px; margin-top: 6px; }
 
   /* Mostre e libri: elenchi leggeri */
-  .opere { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(32px, 4vw, 64px); align-items: start; border-top: 1px solid var(--line); padding-block: clamp(64px, calc(11 * var(--vs)), 110px) clamp(96px, calc(16 * var(--vs)), 170px); }
+  .opere { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(32px, 4vw, 64px); align-items: start; border-top: 1px solid var(--line); padding-block: clamp(calc(64px * var(--vm)), calc(11 * var(--vs)), 110px) clamp(calc(96px * var(--vm)), calc(16 * var(--vs)), 170px); }
   .opere h2 { display: flex; justify-content: space-between; margin-bottom: 14px; }
   .opere li, .opere summary, .tutte { display: grid; grid-template-columns: 2.6em 1fr; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.4; color: rgba(236, 233, 226, 0.88); }
   .opere small { display: block; color: var(--mute); font-size: 12.5px; margin-top: 3px; }
@@ -353,8 +353,8 @@ const luoghi = [
   .tutte { color: var(--mute); }
 
   /* Sul campo: il cuore forte, poi i luoghi */
-  .campo { overflow-x: clip; padding-bottom: clamp(96px, calc(16 * var(--vs)), 170px); }
-  .cuore { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6vw; align-items: center; padding-bottom: clamp(64px, calc(11 * var(--vs)), 110px); }
+  .campo { overflow-x: clip; padding-bottom: clamp(calc(96px * var(--vm)), calc(16 * var(--vs)), 170px); }
+  .cuore { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6vw; align-items: center; padding-bottom: clamp(calc(64px * var(--vm)), calc(11 * var(--vs)), 110px); }
   .cuore :global(img) { width: 100%; height: auto; filter: grayscale(1); }
   .cuore .kicker { margin-bottom: 22px; }
   blockquote { margin: 0; font-style: italic; font-size: clamp(26px, 2.8vw, 44px); line-height: 1.18; }
@@ -380,7 +380,7 @@ const luoghi = [
   .nota { margin-top: 22px; font-size: 13px; color: var(--mute); }
 
   /* Ha collaborato con: la foto dei microfoni a striscia */
-  .stampa { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(32px, 4vw, 64px); align-items: center; border-top: 1px solid var(--line); padding-block: clamp(80px, calc(13 * var(--vs)), 130px); }
+  .stampa { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(32px, 4vw, 64px); align-items: center; border-top: 1px solid var(--line); padding-block: clamp(calc(80px * var(--vm)), calc(13 * var(--vs)), 130px); }
   .stampa figure { aspect-ratio: 21 / 9; overflow: hidden; background: var(--ink-2); }
   .stampa figure :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; filter: grayscale(1) contrast(1.05); }
   .stampa h2 { font-size: clamp(28px, 2.8vw, 42px); line-height: 1.08; margin: 14px 0 26px; }
@@ -390,7 +390,7 @@ const luoghi = [
   .loghi img:hover { opacity: 1; }
 
   /* Contatti, come in home */
-  .contatto { text-align: center; border-top: 1px solid var(--line); padding-block: clamp(96px, calc(18 * var(--vs)), 200px) clamp(80px, calc(14 * var(--vs)), 160px); }
+  .contatto { text-align: center; border-top: 1px solid var(--line); padding-block: clamp(calc(96px * var(--vm)), calc(18 * var(--vs)), 200px) clamp(calc(80px * var(--vm)), calc(14 * var(--vs)), 160px); }
   .contatto h2 { font-size: clamp(34px, 4.4vw, 66px); line-height: 1.05; max-width: 940px; margin: 18px auto; }
   .contatto p:not(.kicker) { color: var(--mute); margin-bottom: 36px; }
   .contatto .link { font-size: clamp(22px, 2.4vw, 32px); }
@@ -412,6 +412,22 @@ const luoghi = [
     .albo-g { margin-top: 40px; }
     .albo:last-child li:first-child { border-top: 1px solid var(--line); }
     .albo:first-child li:last-child { border-bottom: 0; }
+  }
+  @media (max-width: 560px) {
+    .testa h2, .contatto h2 { font-size: 28px; }
+    .testa { gap: 10px; margin-bottom: 24px; }
+    .dittico { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .dittico figcaption { flex-direction: column; gap: 2px; margin-top: 8px; }
+    .dittico figcaption b { font-size: 14px; line-height: 1.25; }
+    .dittico figcaption span { font-size: 11.5px; }
+    .stampa h2 { font-size: 24px; margin: 10px 0 18px; }
+    blockquote { font-size: 23px; line-height: 1.25; }
+    .luoghi { font-size: 27px; }
+    .albo li { padding: 14px 0; }
+    .albo h3 { font-size: 18px; }
+    .opere li, .opere summary, .tutte { padding: 11px 0; font-size: 14.5px; }
+    .contatto p:not(.kicker) { margin-bottom: 20px; font-size: 14px; }
+    .contatto .link { font-size: 20px; }
   }
   @media (max-width: 520px) {
     .loghi { gap: 14px 20px; padding: 18px; }

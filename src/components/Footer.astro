@@ -34,7 +34,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 </footer>
 
 <style>
-  footer { border-top: 1px solid var(--line); padding-top: clamp(56px, calc(10 * var(--vs)), 104px); padding-bottom: 28px; font-size: 14px; color: var(--mute); overflow: hidden; }
+  footer { border-top: 1px solid var(--line); padding-top: clamp(calc(56px * var(--vm)), calc(10 * var(--vs)), 104px); padding-bottom: 28px; font-size: 14px; color: var(--mute); overflow: hidden; }
   .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px 4vw; }
   .claim { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; color: var(--paper); }
   .claim em { font-style: italic; color: var(--mute); }
@@ -44,7 +44,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
   ul a:hover, ul a:focus-visible { opacity: 1; }
   /* La firma occupa tutta la larghezza: dimensionata sul viewport, non sul contenitore. */
   .firma {
-    display: block; margin: clamp(56px, calc(10 * var(--vs)), 112px) 0 clamp(20px, calc(3 * var(--vs)), 32px); white-space: nowrap;
+    display: block; margin: clamp(calc(56px * var(--vm)), calc(10 * var(--vs)), 112px) 0 clamp(calc(20px * var(--vm)), calc(3 * var(--vs)), 32px); white-space: nowrap;
     font-size: calc((100vw - 2 * var(--gutter)) * 0.21); line-height: 0.8; letter-spacing: -0.045em;
     /* Taglio ottico fisso: le proporzioni restano identiche a ogni larghezza di schermo. */
     font-variation-settings: 'opsz' 144;

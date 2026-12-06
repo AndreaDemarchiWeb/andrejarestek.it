@@ -18,9 +18,11 @@
   /* Unità degli spazi verticali tra le sezioni: 1vh su computer, circa la metà su telefono,
      dove lo schermo è alto e stretto e gli spazi da computer diventano mezzo schermo vuoto. */
   --vs: 1vh;
+  /* Moltiplicatore dei minimi di quegli spazi: 1 su computer, 0.6 su telefono (circa 48 px a sezione). */
+  --vm: 1;
   color-scheme: dark;
 }
-@media (max-width: 700px) { :root { --vs: 0.55vh; } }
+@media (max-width: 700px) { :root { --vs: 0.55vh; --vm: 0.6; } }
 ::selection { background: var(--accent); color: var(--paper); }
 
 *, *::before, *::after { box-sizing: border-box; }
