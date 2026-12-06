@@ -21,7 +21,7 @@ import { sito } from '../../data/sito';
      così su schermi stretti si impila sopra il video. */
   .talk {
     display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(28px, 4vw, 64px); align-items: center;
-    padding-block: clamp(48px, calc(9 * var(--vs)), 96px);
+    padding-block: clamp(calc(48px * var(--vm)), calc(9 * var(--vs)), 96px);
   }
   .schermo { grid-column: 1; grid-row: 1; }
   .head { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 18px; }
@@ -31,5 +31,11 @@ import { sito } from '../../data/sito';
     .talk { grid-template-columns: 1fr; }
     .schermo, .head { grid-column: 1; grid-row: auto; }
     h2 { font-size: clamp(30px, 6vw, 44px); }
+  }
+  @media (max-width: 560px) {
+    .talk { gap: 20px; }
+    .head { gap: 10px; }
+    h2 { font-size: 26px; margin-top: 12px; }
+    .head > p { font-size: 14px; }
   }
 </style>

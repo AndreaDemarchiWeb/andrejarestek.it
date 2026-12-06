@@ -46,7 +46,7 @@ const grandi = await Promise.all(foto.map((f) => getImage({ src: f.src, width: 2
 </Base>
 
 <style>
-  .head { padding-top: clamp(40px, calc(8 * var(--vs)), 96px); padding-bottom: clamp(32px, calc(6 * var(--vs)), 64px); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px 24px; }
+  .head { padding-top: clamp(calc(40px * var(--vm)), calc(8 * var(--vs)), 96px); padding-bottom: clamp(calc(32px * var(--vm)), calc(6 * var(--vs)), 64px); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px 24px; }
   .back { grid-column: 1 / -1; font-size: 14px; color: var(--mute); }
   .back:hover { color: var(--paper); }
   h1 { font-size: clamp(52px, 9vw, 140px); line-height: 0.9; letter-spacing: -0.03em; width: fit-content; }

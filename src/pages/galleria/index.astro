@@ -32,7 +32,7 @@ const gallerie = (await getCollection('gallerie')).sort((a, b) => a.data.ordine 
 </Base>
 
 <style>
-  .intro { padding-top: clamp(56px, calc(10 * var(--vs)), 120px); padding-bottom: clamp(40px, calc(7 * var(--vs)), 80px); max-width: 980px; }
+  .intro { padding-top: clamp(calc(56px * var(--vm)), calc(10 * var(--vs)), 120px); padding-bottom: clamp(calc(40px * var(--vm)), calc(7 * var(--vs)), 80px); max-width: 980px; }
   h1 { font-size: clamp(44px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.025em; margin: 18px 0 22px; }
   .lead { color: var(--mute); max-width: 520px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px) clamp(12px, 1.6vw, 22px); padding-bottom: calc(14 * var(--vs)); }

@@ -104,3 +104,11 @@ test('"fotografia" tile frames the rider and its title is not a closed count of 
   assert.match(tile.querySelector('img').getAttribute('style') ?? '', /object-position:\s*3[0-9]%/);
   assert.equal(tile.querySelector('h3').text.trim(), 'Sul campo');
 });
+
+test('phone awards: short labels and exhibitions in one sentence', () => {
+  const doc = loadPage('/');
+  const brevi = doc.querySelectorAll('[data-premi] .breve').map((b) => b.text.trim());
+  assert.ok(brevi.includes('Premio Vitaliano Brancati'));
+  assert.ok(brevi.includes('Exodos') && brevi.includes('Rifugiati'));
+  assert.match(doc.querySelector('[data-riconoscimenti] .frase')?.text ?? '', /Palazzo Madama.*Pechino/);
+});

@@ -47,7 +47,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 </script>
 
 <style>
-  .contatti { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; padding-top: clamp(56px, calc(10 * var(--vs)), 120px); padding-bottom: clamp(80px, calc(14 * var(--vs)), 160px); align-items: start; }
+  .contatti { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; padding-top: clamp(calc(56px * var(--vm)), calc(10 * var(--vs)), 120px); padding-bottom: clamp(calc(80px * var(--vm)), calc(14 * var(--vs)), 160px); align-items: start; }
   h1 { font-size: clamp(48px, 7vw, 110px); line-height: 0.94; letter-spacing: -0.03em; margin: 18px 0 28px; }
   em { font-style: italic; }
   .lead { font-size: clamp(18px, 1.6vw, 22px); color: rgba(236, 233, 226, 0.84); max-width: 460px; }

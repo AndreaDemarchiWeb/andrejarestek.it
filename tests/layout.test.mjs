@@ -74,6 +74,7 @@ test('vertical spacing shrinks on phones: no raw vh in paddings or margins', asy
   const dir = join(DIST, '_astro');
   const css = readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(dir, f), 'utf8')).join('');
   assert.match(css, /--vs:\s*1vh/);
+  assert.match(css, /--vm:\s*0?\.6/);
   assert.match(css, /(?:max-width:\s*|width\s*<=\s*)700px\)\s*\{\s*:root\s*\{\s*--vs:\s*0?\.55vh/);
   const raw = css.match(/(?:padding|margin)(?:-block|-top|-bottom)?:[^;}]*\d(?:\.\d+)?vh[^;}]*/g) ?? [];
   assert.deepEqual(raw, []);
