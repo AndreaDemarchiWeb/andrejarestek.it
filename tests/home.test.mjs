@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadPage } from './helpers.mjs';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { loadPage, DIST, read } from './helpers.mjs';
 
 const home = () => loadPage('/');
 
@@ -69,4 +71,15 @@ test('home sections follow the new order: book right after "molte forme"', () =>
   const pos = marks.map((m) => html.indexOf(m));
   assert.ok(pos.every((p) => p >= 0), `markers missing: ${marks.filter((_, i) => pos[i] < 0)}`);
   assert.deepEqual([...pos].sort((a, b) => a - b), pos);
+});
+
+test('TEDx: no "screen opens" scroll animation any more', () => {
+  const css = readdirSync(join(DIST, '_astro')).filter((f) => f.endsWith('.css')).map((f) => read(`_astro/${f}`)).join('');
+  assert.doesNotMatch(css + read('index.html'), /keyframes apri\b/);
+});
+
+test('TEDx: title and player sit in one block, title first in source', () => {
+  const talk = home().querySelector('[data-talk]');
+  assert.ok(talk.querySelector('h2') && talk.querySelector('[data-tedx]'));
+  assert.ok(talk.toString().indexOf('<h2') < talk.toString().indexOf('data-tedx'), 'title before video (mobile stacks title on top)');
 });
