@@ -14,7 +14,7 @@ const parole = testo.split(' ');
 </section>
 
 <style>
-  .quote { padding-block: clamp(32px, 5vh, 64px); }
+  .quote { padding-block: clamp(32px, calc(5 * var(--vs)), 64px); }
   blockquote { max-width: 1180px; margin: 0; font-style: italic; font-size: clamp(30px, 3.8vw, 58px); line-height: 1.14; letter-spacing: -0.01em; }
   /* Punteggiatura sospesa: la virgoletta esce dal margine e il testo resta allineato. */
   .hang { display: inline-block; width: 0; margin-left: -0.42em; padding-right: 0.42em; color: var(--accent); }

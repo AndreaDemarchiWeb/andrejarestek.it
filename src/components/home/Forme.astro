@@ -39,8 +39,8 @@ const forme = [
 </section>
 
 <style>
-  .forme { padding-top: clamp(80px, 16vh, 180px); padding-bottom: clamp(48px, 8vh, 96px); }
-  .intro { display: grid; grid-template-columns: 1fr 1.3fr; gap: 6vw; align-items: end; margin-bottom: clamp(40px, 8vh, 88px); }
+  .forme { padding-top: clamp(80px, calc(16 * var(--vs)), 180px); padding-bottom: clamp(48px, calc(8 * var(--vs)), 96px); }
+  .intro { display: grid; grid-template-columns: 1fr 1.3fr; gap: 6vw; align-items: end; margin-bottom: clamp(40px, calc(8 * var(--vs)), 88px); }
   h2 { font-size: clamp(38px, 5vw, 76px); line-height: 1; letter-spacing: -0.02em; }
   em { font-style: italic; }
   .intro p { color: var(--mute); max-width: 560px; }
@@ -71,9 +71,19 @@ const forme = [
     ul:has(a:hover, a:focus-visible) li:not(:has(a:hover, a:focus-visible)) .txt p { opacity: 0; transform: translateY(8px); }
     ul:has(a:hover, a:focus-visible) li:not(:has(a:hover, a:focus-visible)) :global(img) { filter: grayscale(1) brightness(0.55); }
   }
+  @media (max-width: 700px) {
+    .intro { grid-template-columns: 1fr; gap: 18px; }
+  }
+  /* Telefono: cinque righe compatte (miniatura + testo) invece di cinque foto a tutto schermo. */
   @media (max-width: 560px) {
-    ul { grid-template-columns: 1fr; }
-    a, li:last-child a { aspect-ratio: 4 / 3.6; }
+    ul { grid-template-columns: 1fr; gap: 0; border-bottom: 1px solid var(--line); }
+    a, li:last-child a { aspect-ratio: auto; display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: center; padding: 16px 0; background: none; border-top: 1px solid var(--line); }
+    a :global(img) { position: relative; inset: auto; width: 96px; height: 116px; filter: grayscale(0.4) brightness(0.9); }
+    a::after, .segni, .num { display: none; }
+    .txt { padding: 0; }
+    h3 { font-size: 23px; margin: 6px 0 6px; }
+    .txt p { font-size: 13px; color: var(--mute); }
+    a:hover :global(img), a:focus-visible :global(img) { transform: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     li, a :global(img) { transition: none; }

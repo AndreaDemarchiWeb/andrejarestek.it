@@ -46,7 +46,7 @@ const grandi = await Promise.all(foto.map((f) => getImage({ src: f.src, width: 2
 </Base>
 
 <style>
-  .head { padding-top: clamp(40px, 8vh, 96px); padding-bottom: clamp(32px, 6vh, 64px); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px 24px; }
+  .head { padding-top: clamp(40px, calc(8 * var(--vs)), 96px); padding-bottom: clamp(32px, calc(6 * var(--vs)), 64px); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px 24px; }
   .back { grid-column: 1 / -1; font-size: 14px; color: var(--mute); }
   .back:hover { color: var(--paper); }
   h1 { font-size: clamp(52px, 9vw, 140px); line-height: 0.9; letter-spacing: -0.03em; width: fit-content; }
@@ -55,7 +55,7 @@ const grandi = await Promise.all(foto.map((f) => getImage({ src: f.src, width: 2
   .masonry a { display: block; margin-bottom: clamp(10px, 1.4vw, 18px); break-inside: avoid; overflow: hidden; background: var(--ink-2); cursor: zoom-in; }
   .masonry :global(img) { width: 100%; height: auto; transition: transform 1s var(--ease), opacity 0.4s; }
   .masonry a:hover :global(img) { transform: scale(1.03); }
-  .altri { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); margin-top: 10vh; }
+  .altri { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); margin-top: calc(10 * var(--vs)); }
   .altri a { padding: 40px 0 56px; display: grid; gap: 8px; }
   .altri a:hover .kicker { color: var(--accent); }
   .altri .kicker { transition: color 0.4s; }
