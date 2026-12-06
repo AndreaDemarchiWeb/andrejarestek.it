@@ -83,3 +83,8 @@ test('TEDx: title and player sit in one block, title first in source', () => {
   assert.ok(talk.querySelector('h2') && talk.querySelector('[data-tedx]'));
   assert.ok(talk.toString().indexOf('<h2') < talk.toString().indexOf('data-tedx'), 'title before video (mobile stacks title on top)');
 });
+
+test('"molte forme" publications tile uses the promotional photo of the book', () => {
+  const tile = home().querySelectorAll('[data-forme] a').find((a) => a.getAttribute('href') === '/pubblicazioni/');
+  assert.match(tile.querySelector('img').getAttribute('src'), /la-solitudine-della-verita-promo/);
+});

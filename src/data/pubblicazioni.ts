@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import solitudine from '../assets/libri/la-solitudine-della-verita.webp';
+import solitudine from '../assets/libri/la-solitudine-della-verita-promo.webp';
 
 export interface Pubblicazione {
   titolo: string;

@@ -55,3 +55,8 @@ test('book structured data carries ISBN, year and the Amazon offer', () => {
   assert.equal(book?.publisher, 'Youcanprint');
   assert.match(book?.offers?.url ?? '', /^https:\/\/www\.amazon\.it\//);
 });
+
+test('featured book shows the promotional photo, not the old cover', () => {
+  const img = loadPage('/pubblicazioni/').querySelector('main img');
+  assert.match(img.getAttribute('src'), /la-solitudine-della-verita-promo/);
+});
