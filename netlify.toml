@@ -11,6 +11,7 @@
   from = "/index.html"
   to = "/"
   status = 301
+  force = true   # dist/index.html esiste: senza force Netlify servirebbe il file invece di rimandare
 
 [[redirects]]
   from = "/pages/gallery/sub-gallery/cina"

@@ -25,6 +25,8 @@ for (const l of luoghi) vecchie[`/pages/gallery/sub-gallery/${l}/`] = `/galleria
 
 test('old home URL redirects', () => {
   assert.deepEqual(target('/index.html'), { to: '/', status: 301 });
+  // dist/index.html exists, so Netlify only redirects it when the rule is forced
+  assert.equal(rules.find((r) => r.from === '/index.html').force, true);
 });
 
 test('every old page redirects permanently in all its forms', () => {
