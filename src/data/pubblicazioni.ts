@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import solitudine from '../assets/libri/la-solitudine-della-verita.webp';
+import solitudine from '../assets/libri/la-solitudine-della-verita-promo.webp';
 
 export interface Pubblicazione {
   titolo: string;
@@ -10,7 +10,7 @@ export interface Pubblicazione {
   copertina?: ImageMetadata;
   sinossi?: string;
   acquistaUrl?: string;
-  prezzo?: string;
+  isbn?: string;
   inCatalogo: boolean;
   nota?: string;
 }
@@ -22,7 +22,11 @@ export const pubblicazioni: Pubblicazione[] = [
     sottotitolo: 'In viaggio tra le ombre delle guerre',
     tipo: 'libro',
     copertina: solitudine,
-    prezzo: '22 €',
+    editore: 'Youcanprint',
+    anno: '2024',
+    isbn: '9791222712352',
+    // Il prezzo non si mostra: quello aggiornato è sulla pagina Amazon.
+    acquistaUrl: 'https://www.amazon.it/dp/B0CV71Z2TT',
     inCatalogo: true,
   },
   { titolo: 'Siria dove dio ha finito le lacrime', tipo: 'libro fotografico', nota: 'Libro fotografico sulla guerra in Siria', inCatalogo: false },

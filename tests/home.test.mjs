@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadPage } from './helpers.mjs';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { loadPage, DIST, read } from './helpers.mjs';
 
 const home = () => loadPage('/');
 
@@ -44,6 +46,7 @@ test('new book block links to the publications page', () => {
   const libro = home().querySelector('[data-libro]');
   assert.match(libro.text, /La solitudine della verità/);
   assert.ok(libro.querySelector('a[href="/pubblicazioni/"]'));
+  assert.ok(libro.querySelector('a[href^="https://www.amazon.it/"]'));
 });
 
 test('new book block uses the promotional photo of the book', () => {
@@ -60,4 +63,44 @@ test('TEDx poster is self-hosted: no request to YouTube before play', () => {
   const doc = loadPage('/');
   const srcs = doc.querySelectorAll('img').flatMap((i) => [i.getAttribute('src'), i.getAttribute('srcset')]).filter(Boolean);
   assert.deepEqual(srcs.filter((s) => /ytimg|youtube/.test(s)), []);
+});
+
+test('home sections follow the new order: book right after "molte forme"', () => {
+  const html = home().querySelector('main').toString();
+  const marks = ['data-hero', 'data-forme', 'data-libro', 'data-apr', 'data-talk', 'data-citazione', 'data-riconoscimenti', 'data-contatto'];
+  const pos = marks.map((m) => html.indexOf(m));
+  assert.ok(pos.every((p) => p >= 0), `markers missing: ${marks.filter((_, i) => pos[i] < 0)}`);
+  assert.deepEqual([...pos].sort((a, b) => a - b), pos);
+});
+
+test('TEDx: no "screen opens" scroll animation any more', () => {
+  const css = readdirSync(join(DIST, '_astro')).filter((f) => f.endsWith('.css')).map((f) => read(`_astro/${f}`)).join('');
+  assert.doesNotMatch(css + read('index.html'), /keyframes apri\b/);
+});
+
+test('TEDx: title and player sit in one block, title first in source', () => {
+  const talk = home().querySelector('[data-talk]');
+  assert.ok(talk.querySelector('h2') && talk.querySelector('[data-tedx]'));
+  assert.ok(talk.toString().indexOf('<h2') < talk.toString().indexOf('data-tedx'), 'title before video (mobile stacks title on top)');
+});
+
+test('"molte forme" publications tile uses the promotional photo of the book', () => {
+  const tile = home().querySelectorAll('[data-forme] a').find((a) => a.getAttribute('href') === '/pubblicazioni/');
+  assert.match(tile.querySelector('img').getAttribute('src'), /la-solitudine-della-verita-promo/);
+});
+
+test('TEDx: the dark vignette goes away once the video is playing', () => {
+  const css = readdirSync(join(DIST, '_astro')).filter((f) => f.endsWith('.css')).map((f) => read(`_astro/${f}`)).join('') + read('index.html');
+  assert.match(css, /\.player[^{}]*:has\(iframe\)[^{}]*::?after\{[^}]*display:none/);
+});
+
+test('"mostre" tile frames Andreja on the left of the printer photo', () => {
+  const tile = home().querySelectorAll('[data-forme] a').find((a) => a.getAttribute('href') === '/chi-e/#mostre');
+  assert.match(tile.querySelector('img').getAttribute('style') ?? '', /object-position:\s*1[0-9]%/);
+});
+
+test('"fotografia" tile frames the rider and its title is not a closed count of places', () => {
+  const tile = home().querySelectorAll('[data-forme] a').find((a) => a.getAttribute('href') === '/galleria/');
+  assert.match(tile.querySelector('img').getAttribute('style') ?? '', /object-position:\s*3[0-9]%/);
+  assert.equal(tile.querySelector('h3').text.trim(), 'Sul campo');
 });

@@ -5,6 +5,7 @@ import { pubblicazioni, libroInEvidenza as libro } from '../data/pubblicazioni';
 import { sito } from '../data/sito';
 
 const altre = pubblicazioni.slice(1);
+const romano = (n: number) => ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'][n - 1] ?? String(n);
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'Book',
@@ -12,7 +13,10 @@ const ld = {
   alternativeHeadline: libro.sottotitolo,
   author: { '@type': 'Person', name: 'Andreja Restek', url: sito.origin + '/' },
   inLanguage: 'it',
+  ...(libro.isbn && { isbn: libro.isbn }),
   ...(libro.editore && { publisher: libro.editore }),
+  ...(libro.anno && { datePublished: libro.anno }),
+  ...(libro.acquistaUrl && { offers: { '@type': 'Offer', url: libro.acquistaUrl } }),
 };
 ---
 <Base title="Pubblicazioni" description="I libri di Andreja Restek: il nuovo “La solitudine della verità”, i libri fotografici, i cataloghi delle mostre e il film “In Prima Linea”." image={libro.copertina}>
@@ -23,59 +27,109 @@ const ld = {
     <h1 class="serif">Libri, cataloghi<br /><em>e un film.</em></h1>
   </section>
 
-  <article class="nuovo wrap" data-pubblicazione data-tipo={libro.tipo}>
+  <article class="evidenza wrap" id="nuovo" data-pubblicazione data-tipo={libro.tipo}>
     {libro.copertina && (
-      <div class="cover reveal"><Image src={libro.copertina} alt={`Copertina del libro “${libro.titolo}”`} widths={[480, 800]} sizes="(max-width: 860px) 86vw, 40vw" loading="eager" /></div>
+      <div class="cover reveal">
+        <Image src={libro.copertina} alt={`Il libro “${libro.titolo}” di Andreja Restek, appoggiato su un tavolo`} widths={[480, 800, 1100]} sizes="(max-width: 860px) 86vw, 42vw" loading="eager" fetchpriority="high" />
+      </div>
     )}
     <div class="txt reveal">
       <p class="kicker">Il nuovo libro</p>
       <h2 class="serif">{libro.titolo}</h2>
       {libro.sottotitolo && <p class="sub serif">{libro.sottotitolo}</p>}
       {libro.sinossi && <p class="sinossi">{libro.sinossi}</p>}
+      <dl>
+        <div><dt>Autrice</dt><dd>Andreja Restek</dd></div>
+        {libro.editore && <div><dt>Editore</dt><dd>{libro.editore}</dd></div>}
+        {libro.anno && <div><dt>Anno</dt><dd>{libro.anno}</dd></div>}
+        {libro.isbn && <div><dt>ISBN</dt><dd>{libro.isbn}</dd></div>}
+      </dl>
       <div class="azioni">
-        {libro.acquistaUrl && <a class="link" href={libro.acquistaUrl} target="_blank" rel="noopener noreferrer">Acquista{libro.prezzo && ` · ${libro.prezzo}`}</a>}
-        <a class="link" href="/contatti/?oggetto=Presentazione%20del%20libro">Organizza una presentazione</a>
+        {libro.acquistaUrl && (
+          <a class="compra" href={libro.acquistaUrl} target="_blank" rel="noopener noreferrer">Acquista su Amazon <span class="arr up" aria-hidden="true">↗</span></a>
+        )}
+        <a class="link" href="/contatti/?oggetto=Presentazione%20del%20libro">Organizza una presentazione <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
   </article>
 
-  <section class="altre wrap">
-    <p class="kicker reveal">Le pubblicazioni precedenti</p>
-    <ul>
-      {altre.map((p) => (
-        <li class="reveal" data-pubblicazione data-tipo={p.tipo} {...(!p.inCatalogo && p.tipo !== 'film' ? { 'data-fuori-catalogo': '' } : {})}>
-          <span class="tipo">{p.tipo}</span>
-          <h2 class="serif">{p.titolo}</h2>
-          <p>{[p.nota, p.editore, p.anno].filter(Boolean).join(' · ')}</p>
-          {!p.inCatalogo && p.tipo !== 'film' && <span class="stato">Fuori catalogo</span>}
-        </li>
-      ))}
-    </ul>
+  <!-- Le altre pubblicazioni come l'indice di un libro: numeri romani, titoli, puntini di guida. -->
+  <section class="indice wrap" aria-labelledby="titolo-indice">
+    <div class="indice-head reveal">
+      <h2 class="serif" id="titolo-indice">Indice</h2>
+      <p>Le pubblicazioni precedenti: libri fotografici, cataloghi delle mostre, volumi collettivi e un documentario.</p>
+    </div>
+    <ol>
+      {altre.map((p, i) => {
+        const fuori = !p.inCatalogo && p.tipo !== 'film';
+        const meta = [p.nota, p.editore, p.anno].filter(Boolean).join(' · ');
+        return (
+          <li class="reveal" id={`pub-${i + 1}`} data-pubblicazione data-tipo={p.tipo} {...(fuori ? { 'data-fuori-catalogo': '' } : {})}>
+            <span class="rom serif" aria-hidden="true">{romano(i + 1)}</span>
+            <div class="voce">
+              <div class="riga">
+                <h3 class="serif">{p.titolo}</h3>
+                <span class="guida" aria-hidden="true"></span>
+                <span class="tipo">{p.tipo}</span>
+              </div>
+              <p class="meta">{meta}{fuori && <>{meta && ' · '}<em class="stato">Fuori catalogo</em></>}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+    <p class="nota reveal">Per informazioni su questi titoli, <a class="link" href="/contatti/?oggetto=Pubblicazioni">scrivi ad Andreja <span class="arr" aria-hidden="true">→</span></a></p>
   </section>
 </Base>
 
 <style>
-  .intro { padding-top: clamp(56px, 10vh, 120px); padding-bottom: clamp(32px, 6vh, 64px); }
+  .intro { padding-top: clamp(56px, 10vh, 120px); padding-bottom: clamp(24px, 5vh, 56px); }
   h1 { font-size: clamp(48px, 7.6vw, 120px); line-height: 0.94; letter-spacing: -0.03em; margin-top: 18px; }
   em { font-style: italic; }
-  .nuovo { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; padding-block: clamp(40px, 8vh, 96px); }
-  .cover { max-width: 520px; width: 100%; justify-self: center; }
-  .nuovo h2 { font-size: clamp(38px, 4.6vw, 70px); line-height: 1; margin: 16px 0 10px; }
-  .sub { font-style: italic; font-size: clamp(19px, 1.7vw, 24px); color: var(--mute); }
-  .sinossi { margin-top: 22px; color: rgba(236, 233, 226, 0.82); max-width: 500px; }
-  .azioni { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 34px; }
-  .altre { padding-block: clamp(56px, 10vh, 120px) clamp(80px, 14vh, 160px); }
-  .altre ul { margin-top: 28px; }
-  .altre li { display: grid; grid-template-columns: 170px 1fr auto; gap: 8px 32px; align-items: baseline; padding: 26px 0; border-top: 1px solid var(--line); }
-  .altre li:last-child { border-bottom: 1px solid var(--line); }
-  .tipo { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
-  .altre h2 { font-size: clamp(22px, 2.4vw, 34px); }
-  .altre p { grid-column: 2; color: var(--mute); font-size: 15px; }
-  .stato { grid-column: 3; grid-row: 1; font-size: 12px; color: var(--mute); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-  @media (max-width: 860px) {
-    .nuovo { grid-template-columns: 1fr; }
-    .altre li { grid-template-columns: 1fr auto; }
-    .altre h2, .altre p { grid-column: 1 / -1; }
-    .stato { grid-column: 2; }
+
+  /* Il nuovo libro */
+  .evidenza { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; padding-block: clamp(40px, 8vh, 96px) clamp(72px, 13vh, 150px); }
+  .cover { max-width: 540px; width: 100%; justify-self: center; }
+  .txt h2 { font-size: clamp(40px, 5vw, 78px); line-height: 0.98; letter-spacing: -0.02em; margin: 18px 0 12px; }
+  .sub { font-style: italic; font-size: clamp(19px, 1.7vw, 25px); color: var(--mute); }
+  .sinossi { margin-top: 22px; color: rgba(236, 233, 226, 0.84); max-width: 500px; }
+  dl { display: flex; flex-wrap: wrap; gap: 18px 44px; margin: 34px 0 38px; padding-top: 20px; border-top: 1px solid var(--line); max-width: 500px; }
+  dt { color: var(--mute); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+  dd { margin: 4px 0 0; font-size: 15px; }
+  .azioni { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+  .compra {
+    display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; border-radius: 999px;
+    background: var(--paper); color: var(--ink); font-size: 15px; transition: background 0.4s var(--ease), transform 0.4s var(--ease);
   }
+  .compra:hover, .compra:focus-visible { background: #fff; transform: translateY(-2px); }
+
+  /* Indice */
+  .indice { padding-block: clamp(72px, 13vh, 150px) clamp(80px, 14vh, 160px); border-top: 1px solid var(--line); }
+  .indice-head { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6vw; align-items: end; margin-bottom: clamp(40px, 7vh, 72px); }
+  .indice-head h2 { font-size: clamp(40px, 5vw, 76px); line-height: 1; letter-spacing: -0.02em; font-style: italic; }
+  .indice-head p { color: var(--mute); max-width: 46ch; }
+  ol { max-width: 1120px; }
+  li { display: grid; grid-template-columns: clamp(48px, 6vw, 96px) 1fr; align-items: baseline; padding: 22px 0; scroll-margin-top: 30vh; }
+  .rom { font-size: clamp(16px, 1.4vw, 20px); font-style: italic; color: var(--mute); transition: color 0.4s; }
+  .riga { display: flex; align-items: baseline; gap: 16px; }
+  h3 { font-weight: 300; font-size: clamp(22px, 2.6vw, 38px); line-height: 1.12; letter-spacing: -0.01em; transition: transform 0.6s var(--ease); }
+  /* Puntini di guida, come nell'indice di un libro stampato. */
+  .guida { flex: 1 1 40px; min-width: 24px; height: 2px; transform: translateY(-0.3em); background: radial-gradient(circle, rgba(236, 233, 226, 0.4) 1px, transparent 1.4px) 0 0 / 8px 2px repeat-x; }
+  .tipo { flex: none; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+  .meta { margin-top: 8px; font-size: 14px; color: var(--mute); }
+  .stato { font-family: var(--serif); font-style: italic; }
+  li:hover .rom, li:target .rom { color: var(--accent); }
+  li:hover h3 { transform: translateX(6px); }
+  .nota { margin-top: 48px; color: var(--mute); }
+
+  @media (max-width: 860px) {
+    .evidenza, .indice-head { grid-template-columns: 1fr; }
+    .indice-head { gap: 16px; }
+    li { grid-template-columns: 40px 1fr; }
+    .riga { flex-wrap: wrap; gap: 6px 12px; }
+    .guida { display: none; }
+    h3 { flex-basis: 100%; }
+    .tipo { order: -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { h3 { transition: none; } }
 </style>

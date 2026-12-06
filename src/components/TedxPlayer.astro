@@ -41,6 +41,8 @@ const { id, titolo } = Astro.props;
   .badge { position: absolute; z-index: 1; left: 18px; bottom: 16px; font-size: 12px; letter-spacing: 0.08em; pointer-events: none; }
   .badge b { color: #e62b1e; }
   .player :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* La sfumatura serve solo sul poster: col video in riproduzione scurirebbe i comandi di YouTube. */
+  .player:has(iframe)::after { display: none; }
 </style>
 
 <script>
