@@ -46,6 +46,12 @@ test('new book block links to the publications page', () => {
   assert.ok(libro.querySelector('a[href="/pubblicazioni/"]'));
 });
 
+test('new book block uses the promotional photo of the book', () => {
+  const img = home().querySelector('[data-libro] img');
+  assert.match(img.getAttribute('src'), /la-solitudine-della-verita-promo/);
+  assert.match(img.getAttribute('alt'), /La solitudine della verità/);
+});
+
 test('no pushy call to action', () => {
   assert.doesNotMatch(home().querySelector('main').text, /invita/i);
 });
