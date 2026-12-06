@@ -98,3 +98,9 @@ test('"mostre" tile frames Andreja on the left of the printer photo', () => {
   const tile = home().querySelectorAll('[data-forme] a').find((a) => a.getAttribute('href') === '/chi-e/#mostre');
   assert.match(tile.querySelector('img').getAttribute('style') ?? '', /object-position:\s*1[0-9]%/);
 });
+
+test('"fotografia" tile frames the rider and its title is not a closed count of places', () => {
+  const tile = home().querySelectorAll('[data-forme] a').find((a) => a.getAttribute('href') === '/galleria/');
+  assert.match(tile.querySelector('img').getAttribute('style') ?? '', /object-position:\s*3[0-9]%/);
+  assert.equal(tile.querySelector('h3').text.trim(), 'Sul campo');
+});

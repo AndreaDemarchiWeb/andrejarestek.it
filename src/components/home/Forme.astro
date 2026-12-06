@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import { sito } from '../../data/sito';
 import campo from '../../assets/home/foto-riparo.webp';
 import etiopia from '../../assets/home/etiopia-fineart.webp';
@@ -8,10 +7,9 @@ import libro from '../../assets/libri/la-solitudine-della-verita-promo.webp';
 import mostre from '../../assets/home/andreja-stampa-ups.webp';
 import adcf from '../../assets/home/adcf-upsc-crop.webp';
 
-const luoghi = (await getCollection('gallerie')).length;
 const forme = [
   { etichetta: 'Giornalismo', titolo: 'APR News', testo: 'Fondatrice e direttrice del quotidiano online su terrorismo, traffici illeciti e diritti umani.', href: sito.aprNewsUrl, esterno: true, img: campo },
-  { etichetta: 'Fotografia', titolo: `${luoghi} luoghi`, testo: "Dalla Siria all'Ucraina, dall'Etiopia alla Mongolia. E una selezione Fine Art da stampare.", href: '/galleria/', img: etiopia },
+  { etichetta: 'Fotografia', titolo: 'Sul campo', testo: "Dalla Siria all'Ucraina, dall'Etiopia alla Mongolia. E una selezione Fine Art da stampare.", href: '/galleria/', img: etiopia, pos: '38% 50%' },
   { etichetta: 'Pubblicazioni', titolo: 'Parole e immagini', testo: '“La solitudine della verità”, “Siria dove dio ha finito le lacrime”, cataloghi e volumi collettivi.', href: '/pubblicazioni/', img: libro },
   { etichetta: 'Mostre', titolo: 'Da Torino a Pechino', testo: 'Palazzo Madama, Parlamento Europeo, Aleppo Photo Festival.', href: '/chi-e/#mostre', img: mostre, pos: '15% 50%' },
   { etichetta: 'Impegno', titolo: 'Un cuore forte', testo: "Presidente e fondatrice della Onlus “L'ambulanza dal cuore forte”: aiuti nelle zone di guerra e calamità.", href: sito.adcfUrl, esterno: true, img: adcf },
