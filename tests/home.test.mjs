@@ -93,3 +93,8 @@ test('TEDx: the dark vignette goes away once the video is playing', () => {
   const css = readdirSync(join(DIST, '_astro')).filter((f) => f.endsWith('.css')).map((f) => read(`_astro/${f}`)).join('') + read('index.html');
   assert.match(css, /\.player[^{}]*:has\(iframe\)[^{}]*::?after\{[^}]*display:none/);
 });
+
+test('"mostre" tile frames Andreja on the left of the printer photo', () => {
+  const tile = home().querySelectorAll('[data-forme] a').find((a) => a.getAttribute('href') === '/chi-e/#mostre');
+  assert.match(tile.querySelector('img').getAttribute('style') ?? '', /object-position:\s*1[0-9]%/);
+});

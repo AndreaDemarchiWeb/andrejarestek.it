@@ -13,7 +13,7 @@ const forme = [
   { etichetta: 'Giornalismo', titolo: 'APR News', testo: 'Fondatrice e direttrice del quotidiano online su terrorismo, traffici illeciti e diritti umani.', href: sito.aprNewsUrl, esterno: true, img: campo },
   { etichetta: 'Fotografia', titolo: `${luoghi} luoghi`, testo: "Dalla Siria all'Ucraina, dall'Etiopia alla Mongolia. E una selezione Fine Art da stampare.", href: '/galleria/', img: etiopia },
   { etichetta: 'Pubblicazioni', titolo: 'Parole e immagini', testo: '“La solitudine della verità”, “Siria dove dio ha finito le lacrime”, cataloghi e volumi collettivi.', href: '/pubblicazioni/', img: libro },
-  { etichetta: 'Mostre', titolo: 'Da Torino a Pechino', testo: 'Palazzo Madama, Parlamento Europeo, Aleppo Photo Festival.', href: '/chi-e/#mostre', img: mostre },
+  { etichetta: 'Mostre', titolo: 'Da Torino a Pechino', testo: 'Palazzo Madama, Parlamento Europeo, Aleppo Photo Festival.', href: '/chi-e/#mostre', img: mostre, pos: '15% 50%' },
   { etichetta: 'Impegno', titolo: 'Un cuore forte', testo: "Presidente e fondatrice della Onlus “L'ambulanza dal cuore forte”: aiuti nelle zone di guerra e calamità.", href: sito.adcfUrl, esterno: true, img: adcf },
 ];
 ---
@@ -26,7 +26,7 @@ const forme = [
     {forme.map((f, i) => (
       <li class="reveal" style={`--i:${i}`}>
         <a href={f.href} {...(f.esterno ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-          <Image src={f.img} alt="" widths={[320, 520, 760, 1100]} sizes="(max-width: 560px) 92vw, (max-width: 1000px) 46vw, 40vw" />
+          <Image src={f.img} alt="" style={f.pos ? `object-position: ${f.pos}` : undefined} widths={[320, 520, 760, 1100]} sizes="(max-width: 560px) 92vw, (max-width: 1000px) 46vw, 40vw" />
           <span class="segni" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div class="txt">
